@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WENA Money Health Check</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, trustworthy money check-up, plain words, no jargon
+   IDEA: a household account book — income at the top, the month split into needs, lifestyle and what's left to invest
+   PICTURE: month-by-month bars where each rupee of income is coloured by where it went
+   COLOUR and TYPE: WENA blue #0b5a9e dominant, sunrise orange #f39200 accent, white; Marcellus (logo lettering) + Figtree
+   LAYOUT: blue brand strip, upload card first, then finding + figures, monthly bars, 50-30-20 check, bucket, editable list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#13233a,#e8eef7);--mut:light-dark(#5a6b82,#9fb0c6);--line:light-dark(#dbe4ef,#24364f);--card:light-dark(#f3f7fc,#112038);--blue:#0b5a9e;--blue2:light-dark(#0b5a9e,#5aa6ec);--org:#f39200;--need:light-dark(#0b5a9e,#4f9be6);--life:#f39200;--inv:light-dark(#1d8a5f,#3fbf8a);--save:light-dark(#127c93,#45b6cf);--uns:light-dark(#a5b1c2,#5d6d84);--sur:light-dark(#ffe2b3,#5b4420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--blue);color:#fff;padding:14px max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{background:#fff;border-radius:10px;padding:5px 8px;display:flex}.logo img{height:40px;display:block}
+.top b{font-family:Marcellus,serif;font-size:20px;font-weight:400}.top span{opacity:.85;font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lead{color:var(--mut);font-size:17px;max-width:46ch;margin:14px 0 0}
+.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.steps li{display:flex;gap:10px;align-items:baseline}.steps i{font-style:normal;color:var(--org);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,28px)}
+.drop{border:2px dashed var(--blue2);border-radius:14px;padding:30px 16px;text-align:center;cursor:pointer;background:var(--bg);transition:background .2s}
+.drop.on{background:light-dark(#e6f0fa,#16304f)}.drop strong{display:block;font-size:18px}.drop small{color:var(--mut)}
+.files{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.files li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px}
+.files .nm{flex:1 1 180px;overflow-wrap:anywhere}.files .st{font-size:13px;color:var(--mut);width:100%}
+select,input,button{font:inherit;font-size:16px;color:inherit}
+select,input[type=password],input[type=search]{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 16px;cursor:pointer;font-weight:600}
+button.go{background:var(--org);border-color:var(--org);color:#1b1000}button.go:disabled{opacity:.5;cursor:wait}
+button.x{min-height:36px;padding:0 10px;font-weight:500}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.ai{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px}.ai input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue2)}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+#status{font-weight:600;color:var(--blue2);min-height:1.5em;margin-top:10px}
+#res{border-top:1px solid var(--line)}
+.find{font-size:clamp(20px,2.4vw,26px);font-family:Marcellus,serif;max-width:44ch;margin:10px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:24px;align-items:start}
+.bk{border-top:6px solid var(--c);background:var(--card);border-radius:0 0 14px 14px;padding:16px 18px}
+.bk h3{font-size:22px;display:flex;justify-content:space-between;gap:8px}.bk h3 small{font:600 14px Figtree,sans-serif;color:var(--mut);align-self:center}
+.bk>b{display:block;font-size:clamp(26px,3vw,34px);white-space:nowrap;margin-top:6px}.bk>em{font-style:normal;font-size:14px;color:var(--mut)}
+.bk ul{list-style:none;padding:0;margin:12px 0 0;font-size:15px}.bk li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.bk ul{width:100%}.bk li span{flex:1 1 0;overflow-wrap:anywhere}.bk li b{flex:none;white-space:nowrap;font-weight:600;text-align:right}.bk li.sub{font-weight:700;color:var(--c);border-top:2px solid var(--line)}
+.bk details summary{cursor:pointer;font-size:14px;color:var(--blue2);padding:8px 0 0;min-height:32px}
+.kpi{border-top:5px solid var(--c);background:var(--card);border-radius:0 0 12px 12px;padding:14px 16px}
+.kpi span{display:block;font-size:14px;color:var(--mut)}.kpi b{display:block;font-size:clamp(22px,2.6vw,30px);white-space:nowrap}.kpi em{font-style:normal;font-size:13px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);margin-top:36px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:10px 0 14px}.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.mon{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.mon>span{font-size:14px;color:var(--mut)}.bar{display:flex;height:30px;border-radius:6px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--c);transition:width .6s}.bar i.sur{background:repeating-linear-gradient(135deg,var(--sur) 0 6px,transparent 6px 10px)}
+.inc{font-size:13px;color:var(--mut);grid-column:2;margin-top:-6px}
+.meter{margin:16px 0}.meter p{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.track{position:relative;height:14px;background:var(--line);border-radius:7px}.track i{position:absolute;inset:0 auto 0 0;border-radius:7px;background:var(--c)}
+.track u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.flags{margin-top:44px;padding-top:32px;border-top:1px solid var(--line)}
+.hc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px;margin-top:18px}
+.score{text-align:center}.score svg{width:100%;max-width:260px;display:block;margin:0 auto}.score>b{font-size:22px;display:block}
+.hb{display:flex;height:56px;border-radius:10px;overflow:hidden;margin-top:14px;background:var(--line)}.hb i{display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-style:normal;font-size:15px;overflow:hidden;white-space:nowrap}
+.hk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}.hk div{border-top:4px solid var(--c);padding-top:6px}.hk b{display:block;font-size:26px}.hk span{font-size:14px;color:var(--mut)}
+.hc2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;margin-top:22px;align-items:start}
+.ck{list-style:none;padding:0;margin:10px 0 0}.ck li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ck .dot{width:24px;height:24px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.ck li>span:nth-child(2) b{display:block;font-size:16px}.ck li>span:nth-child(2) small{color:var(--mut);font-size:14px}
+.ck .v{font-weight:700;text-align:right;white-space:nowrap}.ck .v small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.ck .mb{grid-column:2/4;height:8px;background:var(--line);border-radius:4px;position:relative}.ck .mb i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--c)}.ck .mb u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.steps2 ol{margin:10px 0 0;padding-left:22px}.steps2 li{margin:0 0 12px;font-size:16px}.steps2 li::marker{color:var(--org);font-weight:800}
+@media(max-width:860px){.hc,.hc2{grid-template-columns:1fr}}
+@media(max-width:600px){.ck li{grid-template-columns:30px minmax(0,1fr)}.ck .v{grid-column:2;text-align:left}.ck .mb{grid-column:2}.hk b{font-size:22px}}
+.flags h3{margin-bottom:4px}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:14px}
+.f{border-left:6px solid var(--c);background:var(--card);border-radius:0 12px 12px 0;padding:14px 16px}
+.f b{display:block;font-size:17px}.f .tg{display:inline-block;font-size:13px;font-weight:700;color:var(--c);margin-bottom:4px}
+.f p{margin:6px 0 0;font-size:15px}.f p.do{color:var(--mut)}.f:has(table){grid-column:1/-1}
+.bucket{background:var(--blue);color:#fff;border-radius:16px;padding:22px;margin-top:20px}
+.bucket b{font-size:clamp(30px,4vw,42px);display:block;white-space:nowrap}.bucket p{margin:6px 0;opacity:.92}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}td.in{color:var(--inv)}
+td select{min-height:38px;font-size:15px}
+.tops{list-style:none;padding:0;margin:10px 0 0}.tops li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.tops li b{white-space:nowrap}
+footer{background:var(--blue);color:#fff;font-size:14px}footer p{margin:4px 0;max-width:90ch}footer a{color:#fff}
+[hidden]{display:none!important}
+@media(max-width:860px){.hero,.grid2{grid-template-columns:1fr}}
+@media print{.hero,#reset,#copy,#pdf,#q,#fc,#more,.tools,.scroll{display:none!important}#txh,#txn{display:none!important}.kpis{display:block!important}.bk{break-inside:auto!important;margin-bottom:10pt}.bk li{break-inside:avoid}.grid2,.hc,.hc2{display:block!important}.hc>*,.hc2>*,.grid2>*{margin-bottom:12pt}.fl{display:block!important}.f{margin-bottom:8pt}.flags{break-before:page}body{font-size:12pt}.band{padding:12pt 0}.bk,.f,.card,.kpi{break-inside:avoid}#res{display:block!important;border:0}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.mon{grid-template-columns:52px minmax(0,1fr)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head><body>
+<header class="top"><div class="wrap"><div class="logo"><img alt="WENA" src="data:image/png;base64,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"></div><div><b>WENA Money Health Check</b><br><span>Wellness Education Network &amp; Alliance · Spreading financial wellness across India</span></div></div></header>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>Where does your money go each month?</h1>
+    <p class="lead">Upload your last 6 months of bank statements and credit card bills. You'll see your money in four buckets — Income, Spends, Save and Invest — with the amounts under each.</p>
+    <ol class="steps">
+      <li><i>1</i>Download statements from net banking as PDF, Excel or CSV.</li>
+      <li><i>2</i>Drop them all here. Add the PDF password if your bank locks it.</li>
+      <li><i>3</i>Check the result and fix any category with one click.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <label class="drop" id="drop" tabindex="0"><strong>Drop statements here or tap to choose</strong><small>PDF, XLSX, XLS or CSV · bank and credit card · several files at once</small>
+      <input type="file" id="pick" multiple accept=".pdf,.csv,.xls,.xlsx" hidden></label>
+    <ul class="files" id="files"></ul>
+    <div class="row"><button class="go" id="run" disabled>Analyse my money</button><button id="stop" hidden>Stop</button></div>
+    <div id="status" role="status" aria-live="polite"></div>
+    <p class="note">Your files are read inside your own browser. WENA does not receive or store your statements.</p>
+  </div>
+</div></section>
+
+<section class="band" id="res" hidden><div class="wrap">
+  <h2 id="head">Your money in four buckets</h2>
+  <p class="find" id="find"></p>
+  <p class="note" id="basis"></p>
+  <div class="kpis" id="kpis"></div>
+  <div class="flags">
+    <h2>Your money health check</h2>
+    <p class="note" style="margin:6px 0 0">A simple check-up of your statements against common money-management guides. Green is fine, amber needs watching, red needs fixing.</p>
+    <div class="hc">
+      <div class="score card"><svg viewBox="0 0 200 120" role="img" aria-labelledby="scT"><path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="var(--line)" stroke-width="18" stroke-linecap="round"/><path id="arc" d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/><text id="scN" x="100" y="92" text-anchor="middle" font-size="38" font-weight="700" fill="currentColor"></text><text x="100" y="114" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">out of 100</text><title id="scT">Money health score</title></svg>
+        <b id="scL"></b><p id="scS" class="note" style="margin:4px 0 0"></p></div>
+      <div class="card r100"><h3>Out of every ₹100 you earn</h3><div class="hb" id="hb"></div><div class="hk" id="hk"></div></div>
+    </div>
+    <div class="hc2">
+      <div><h3>Health checklist</h3><ul class="ck" id="ck"></ul></div>
+      <div class="steps2 card"><h3>Your next 3 steps</h3><ol id="next"></ol></div>
+    </div>
+    <h3 style="margin-top:28px">What we found and what to do</h3>
+    <div class="fl" id="flags"></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3>Month by month, as a share of income</h3>
+      <div class="legend"><span style="--c:var(--need)">Needs</span><span style="--c:var(--life)">Lifestyle</span><span style="--c:var(--uns)">Unsorted</span><span style="--c:var(--save)">Savings</span><span style="--c:var(--inv)">Investments</span><span style="--c:var(--sur)">Left over</span></div>
+      <div id="months"></div>
+    </div>
+    <div>
+      <h3>The 50 · 30 · 20 check</h3>
+      <p class="note" style="margin-top:6px">A common guide: up to 50% of income on needs, up to 30% on lifestyle, at least 20% saved and invested. The black line marks the guide.</p>
+      <div id="meters"></div>
+      <div class="bucket" id="bucket"></div>
+    </div>
+  </div>
+  <h3 id="txh" style="margin-top:40px">All transactions</h3>
+  <p id="txn" class="note" style="margin-top:6px">Change any category and every figure above updates. Transfers (card bill payments, own-account moves, refunds) are left out so nothing is counted twice.</p>
+  <div class="tools"><input type="search" id="q" placeholder="Search description" aria-label="Search"><select id="fc" aria-label="Filter by category"><option value="">All categories</option></select><button id="pdf" class="go">Download PDF report</button><button id="copy">Copy summary</button><button id="reset">Start over</button></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Category</th><th>Source</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="row"><button id="more" hidden>Show more</button></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Need help or want to discuss your report? <a href="index.html#contact">Book a session with WENA</a> · reachout@wena.co.in · +91 95992 99830 · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a> · <a href="privacy.html">Privacy</a></p>
+  <p><b>WENA — Wellness Education Network &amp; Alliance.</b> Spreading financial wellness across India · <a href="https://www.wena.co.in">www.wena.co.in</a></p>
+  <p>This tool is for awareness and education only. It is not investment advice, and WENA does not recommend any financial product. Figures depend on how your bank describes each transaction, so please review the categories.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=v=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Math.round(v||0));
+const CATS={income:'Income',need:'Spend: needs',lifestyle:'Spend: lifestyle',unsorted:'Spend: unsorted',save:'Save',invest:'Invest',transfer:'Transfer (left out)'};
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const KW={
+ transfer:['credit card payment','cc payment','card payment','payment received','thank you','autopay','bill payment - card','self transfer','own account','to self','refund','reversal','reversed','redemption','redeem',' cc bill','cred club','cred.club'],
+ save:['recurring deposit',' rd ','r.d.','fixed deposit',' fd ','f.d.','term deposit','sweep','ppf','public provident','sukanya',' ssy','post office',' nsc ','kvp','kisan vikas','savings a/c transfer','to savings'],
+ invest:[' sip','mutual fund',' mf ','groww','zerodha','upstox','kuvera','paytm money','angel one','smallcase',' nps','bse star','nse clearing','iccl','indian clearing','cams','kfin','sovereign gold','digital gold',' etf','shares','demat'],
+ income:['salary',' sal ','sal/','payroll','interest','int.pd','int pd','dividend','bonus','reimburse','stipend','pension'],
+ need:[' rent','emi','loan',' lic ','insurance','premium','electricity','bses','tata power','adani elec','bescom','msedcl','torrent power','water','gas','indane','bharat gas','hp gas','airtel','jio','vodafone','bsnl','broadband','fibernet','recharge','dth','tata play','hospital','clinic','pharma','apollo','medplus','1mg','netmeds','diagnostic','school','fees','tuition','college','grocer','bigbasket','blinkit','zepto','dmart','instamart','reliance fresh','more retail','spencer','kirana','milk','dairy','petrol','fuel','hpcl','iocl','bpcl','indian oil','shell','fastag','metro','maintenance','society','income tax','gst','property tax','maid'],
+ lifestyle:['swiggy','zomato','restaurant','cafe','starbucks','domino','pizza','mcdonald','kfc','eatsure','amazon','flipkart','myntra','ajio','nykaa','meesho','tata cliq','netflix','prime video','hotstar','spotify','youtube','sonyliv','zee5','bookmyshow','pvr','inox','makemytrip','goibibo','cleartrip','yatra','indigo','air india','vistara','irctc','uber',' ola ','rapido','hotel','oyo','airbnb','salon','spa','urban company','decathlon','croma','reliance digital','lifestyle','shoppers stop','pantaloons','westside','zara','h&m','gym','cult.fit']};
+function classify(desc,dir,kind){
+  const d=' '+desc.toLowerCase().replace(/[^a-z0-9.&\/ ]/g,' ')+' ',has=k=>KW[k].some(w=>d.includes(w));
+  if(has('transfer'))return'transfer';
+  if(dir==='in')return kind==='card'?'transfer':(has('invest')||has('save')?'transfer':'income');
+  for(const k of['save','invest','need','lifestyle'])if(has(k))return k;
+  return'unsorted';
+}
+const DATE=/(?<![\d,.])(\d{1,2})[\/\-. ]([A-Za-z]{3,9}|\d{1,2})[\/\-. ,]{1,2}(\d{4}|\d{2})(?![\d,])|\b(\d{4})[-\/](\d{2})[-\/](\d{2})\b/g;
+function toISO(m){
+  let y,mo,d;
+  if(m[4]){y=+m[4];mo=+m[5];d=+m[6]}else{d=+m[1];y=+m[3];if(y<100)y+=2000;mo=/\d/.test(m[2])?+m[2]:MON.indexOf(m[2].slice(0,3).toLowerCase())+1}
+  if(!(mo>=1&&mo<=12&&d>=1&&d<=31&&y>2000&&y<2100))return null;
+  return`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+const AMT=/(?:₹|rs\.?|inr)?\s*(\d{1,3}(?:,\d{2,3})+(?:\.\d{1,2})?|\d+\.\d{2})\s*\(?(cr|dr)?\)?(?![\d,])/gi;
+const SKIP=/total|minimum amount|amount due|due date|credit limit|available|statement (date|period)|closing balance|reward|summary|page \d|opening bal/i;
+function parseLines(lines,kind,src){
+  const tx=[];let prev=null,last=null;
+  for(const raw of lines){
+    const line=String(raw).replace(/\s+/g,' ').trim();if(!line)continue;
+    const dates=[...line.matchAll(DATE)].filter(m=>toISO(m));const rest=line.replace(DATE,(...a)=>toISO(a.slice(0,7))?' ':a[0]).replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g,' ');
+    const amts=[...rest.matchAll(AMT)].map(m=>({v:+m[1].replace(/,/g,''),s:(m[2]||'').toLowerCase()}));
+    if(/opening balance|balance b\/f|brought forward/i.test(line)&&amts.length){prev=amts.at(-1).v;continue}
+    const iso=dates.length?toISO(dates[0]):null;
+    if(!iso||!amts.length||SKIP.test(line)){if(last&&!dates.length&&!amts.length&&line.length<80&&last.desc.length<110&&!SKIP.test(line))last.desc+=' '+line;continue}
+    const desc=rest.replace(AMT,' ').replace(/\s+/g,' ').trim()||'Transaction';
+    let amt,dir;const low=line.toLowerCase();
+    if(kind==='card'){const a=amts.at(-1);amt=a.v;dir=(a.s==='cr'||/payment received|thank you|refund|reversal|cashback/.test(low))?'in':'out'}
+    else if(amts.length>=2){const bal=amts.at(-1).v;amt=amts.at(-2).v;
+      if(prev!=null&&Math.abs(Math.abs(bal-prev)-amt)<1)dir=bal>prev?'in':'out';
+      else dir=amts.at(-2).s==='cr'?'in':amts.at(-2).s==='dr'?'out':(/\bcr\b|credit|salary|deposit|by transfer|neft cr|imps cr|upi cr/.test(low)?'in':'out');
+      prev=bal}
+    else{const a=amts[0];amt=a.v;dir=a.s==='cr'?'in':a.s==='dr'?'out':(/\bcr\b|credit|salary|deposit/.test(low)?'in':'out')}
+    if(!(amt>0&&amt<1e8))continue;
+    last={date:iso,desc,amt,dir,src,kind};tx.push(last);
+  }
+  return tx;
+}
+const num=v=>typeof v==='number'?v:(parseFloat(String(v??'').replace(/[^\d.\-]/g,''))||0);
+function cellDate(v){if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);if(typeof v==='number'&&v>30000&&v<80000)return new Date(Math.round((v-25569)*864e5)).toISOString().slice(0,10);const m=[...String(v??'').matchAll(DATE)][0];return m?toISO(m):null}
+function parseSheet(rows,kind,src){
+  let h=-1;
+  for(let i=0;i<Math.min(rows.length,50);i++){const r=rows[i].map(c=>String(c??'').toLowerCase());if(r.some(c=>/date/.test(c))&&r.some(c=>/narration|description|particulars|details|remarks/.test(c))){h=i;break}}
+  if(h<0)return parseLines(rows.map(r=>r.join(' ')),kind,src);
+  const H=rows[h].map(c=>String(c??'').toLowerCase().trim()),f=(re,not=[])=>H.findIndex((c,i)=>re.test(c)&&!not.includes(i));
+  const cD=f(/date/),cN=f(/narration|description|particulars|details|remarks/,[cD]),cT=f(/cr\/dr|dr\/cr|^type/),cW=f(/withdraw|debit|\bdr\b/,[cT]),cC=f(/deposit|credit|\bcr\b/,[cT,cW]),cA=f(/amount/,[cW,cC]);
+  const tx=[];
+  for(const r of rows.slice(h+1)){
+    const date=cellDate(r[cD]);if(!date)continue;let amt=0,dir='out';
+    if(cW>=0&&cC>=0){const w=num(r[cW]),c=num(r[cC]);if(c>0){amt=c;dir='in'}else if(w>0)amt=w}
+    else if(cA>=0){const a=num(r[cA]),t=String(r[cT]??r[cA]??'').toLowerCase();amt=Math.abs(a);dir=/cr/.test(t)?'in':/dr/.test(t)?'out':a<0?(kind==='card'?'in':'out'):(kind==='card'?'out':'in')}
+    if(!(amt>0))continue;tx.push({date,desc:String(r[cN]??'Transaction').trim(),amt,dir,src,kind});
+  }
+  return tx;
+}
+async function pdfText(buf,pw){
+  const doc=await pdfjsLib.getDocument({data:buf,password:pw||undefined}).promise,lines=[];
+  for(let p=1;p<=doc.numPages;p++){
+    const tc=await (await doc.getPage(p)).getTextContent(),its=tc.items.filter(i=>i.str&&i.str.trim()).sort((a,b)=>b.transform[5]-a.transform[5]),rows=[];
+    for(const it of its){const y=it.transform[5],r=rows.at(-1);if(r&&Math.abs(r.y-y)<=Math.max(3,(it.height||8)*.45))r.items.push(it);else rows.push({y,items:[it]})}
+    rows.forEach(r=>lines.push(r.items.sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join(' ')));
+  }
+  return lines;
+}
+const isCard=(name,text)=>/credit\s*card|card statement|minimum amount due|total amount due/i.test(name+' '+text.slice(0,6000));
+
+/* ---------- Claude (optional) ---------- */
+let sample=null;
+
+const useAI=()=>false;
+async function ask(prompt){
+  if(stopped)throw new Error('stopped');const ac=curAC=new AbortController(),tm=setTimeout(()=>ac.abort(),120000);let r;
+  try{r=await sample(prompt,{modelTier:'default',signal:ac.signal})}finally{clearTimeout(tm)}const t=r.text||'';const s=t.indexOf('{'),e=t.lastIndexOf('}');
+  return JSON.parse(t.slice(s,e+1));
+}
+const RULES='Categories: income (salary, interest, dividends, business receipts), need (rent, EMI, loans, groceries, utilities, phone, internet, fuel, insurance premiums, medical, school fees, taxes, household help), lifestyle (dining, food delivery, shopping, entertainment, subscriptions, travel, cabs, personal care), save (fixed deposits, recurring deposits, auto-sweep, PPF, Sukanya Samriddhi, post office schemes, NSC), invest (SIP, mutual funds, stocks, ETFs, NPS, gold), transfer (credit card bill payments, payments received on a card, own-account transfers, refunds, reversals, FD maturities, investment redemptions), unsorted when genuinely unclear (for example a UPI payment to a person).';
+async function aiExtract(lines,kind,src){
+  const chunks=[];let cur='';for(const l of lines){if(cur.length+l.length>18000){chunks.push(cur);cur=''}cur+=l+'\n'}if(cur.trim())chunks.push(cur);
+  const out=[];
+  if(chunks.length>6)throw new Error('too long');
+  for(let i=0;i<chunks.length;i++){
+    status(`Claude is reading ${src} (part ${i+1} of ${chunks.length})…`);
+    const j=await ask(`You read text extracted from an Indian ${kind==='card'?'credit card':'bank account'} statement. List every transaction. Skip opening/closing balances, totals and summaries. "io" is "in" for money into this account (on a credit card: payments and refunds), else "out". ${RULES}\nReply with JSON only: {"t":[{"d":"YYYY-MM-DD","n":"short description","a":1234.5,"io":"in","c":"income"}]} where c is one of income, need, lifestyle, save, invest, transfer, unsorted.\n\nSTATEMENT TEXT:\n${chunks[i]}`);
+    for(const t of j.t||[]){const a=Math.abs(+t.a);if(!(a>0)||!/^\d{4}-\d\d-\d\d$/.test(t.d))continue;out.push({date:t.d,desc:String(t.n||'Transaction'),amt:a,dir:t.io==='in'?'in':'out',src,kind,cat:CATS[t.c]?t.c:undefined})}
+  }
+  return out;
+}
+async function aiCategorise(list){
+  for(let i=0;i<list.length;i+=120){
+    const part=list.slice(i,i+120);status(`Claude is sorting transactions ${i+1}–${i+part.length} of ${list.length}…`);
+    const j=await ask(`Assign a category to each Indian bank or card transaction below. ${RULES}\nReply with JSON only: {"c":["need",...]} in the same order, one per line.\n\n${part.map((t,k)=>`${k+1}. [${t.kind==='card'?'card':'bank'}, ${t.dir}] ${t.desc}`).join('\n')}`);
+    (j.c||[]).forEach((c,k)=>{if(part[k]&&CATS[c])part[k].cat=c});
+  }
+}
+
+/* ---------- files ---------- */
+let files=[],TX=[],shown=40,stopped=false,curAC=null,t0=0,tick=null,msg='';
+const status=t=>{msg=t;$('#status').textContent=t+(tick?` (${Math.round((Date.now()-t0)/1000)}s)`:'')};
+const busy=on=>{clearInterval(tick);tick=null;$('#stop').hidden=!on;if(on){t0=Date.now();stopped=false;tick=setInterval(()=>status(msg),1000)}};
+$('#stop').addEventListener('click',()=>{stopped=true;curAC&&curAC.abort();status('Stopping, using the built-in reader…')});
+function drawFiles(){
+  $('#files').innerHTML=files.map((f,i)=>`<li><span class="nm">${esc(f.file.name)}</span>
+   <select data-k="${i}" aria-label="Statement type"><option value="auto"${f.kind==='auto'?' selected':''}>Detect type</option><option value="bank"${f.kind==='bank'?' selected':''}>Bank account</option><option value="card"${f.kind==='card'?' selected':''}>Credit card</option></select>
+   ${f.needPw||f.pw?`<input type="password" data-p="${i}" placeholder="PDF password" value="${esc(f.pw||'')}" aria-label="PDF password">`:''}
+   <button class="x" data-x="${i}" aria-label="Remove">Remove</button>${f.msg?`<span class="st">${esc(f.msg)}</span>`:''}${f.peek?`<details class="st"><summary>See what the page could read</summary><pre style="font-size:12px;max-height:220px;white-space:pre-wrap">${esc(f.peek)}</pre></details>`:''}</li>`).join('');
+  $('#run').disabled=!files.length;
+}
+function add(list){for(const file of list)if(/\.(pdf|csv|xlsx?)$/i.test(file.name))files.push({file,kind:/card/i.test(file.name)?'card':'auto'});drawFiles()}
+$('#pick').addEventListener('change',e=>{add(e.target.files);e.target.value=''});
+const dz=$('#drop');
+dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#pick').click()}});
+['dragenter','dragover'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>add(e.dataTransfer.files));
+$('#files').addEventListener('change',e=>{const t=e.target;if(t.dataset.k)files[t.dataset.k].kind=t.value});
+$('#files').addEventListener('input',e=>{const t=e.target;if(t.dataset.p)files[t.dataset.p].pw=t.value});
+$('#files').addEventListener('click',e=>{const x=e.target.dataset.x;if(x!=null){files.splice(+x,1);drawFiles()}});
+
+$('#run').addEventListener('click',async()=>{
+  const b=$('#run');if(!window.pdfjsLib||!window.XLSX){status('The file reader did not load. Please check your internet connection and reload the page.');return}
+  b.disabled=true;busy(true);TX=[];$('#res').hidden=true;let all=[];
+  for(const f of files){
+    const name=f.file.name;f.msg='';f.peek='';
+    try{
+      status(`Reading ${name}…`);const buf=await f.file.arrayBuffer();let tx;
+      if(/\.pdf$/i.test(name)){
+        let lines;try{lines=f.lines=await pdfText(new Uint8Array(buf),f.pw)}catch(err){if(err?.name==='PasswordException'){f.needPw=true;f.msg=f.pw?'That password did not open the file.':'This PDF is locked. Type its password (often set by your bank) and analyse again.';continue}throw err}
+        const kind=f.kind==='auto'?(isCard(name,lines.join(' '))?'card':'bank'):f.kind;
+        if(!lines.join('').replace(/\s/g,'').length){f.msg='This PDF is a scanned picture with no readable text. Please download the Excel or CSV version from net banking.';continue}
+        if(useAI()){try{tx=await aiExtract(lines,kind,name)}catch(e){tx=null;status('Claude could not read it, using the built-in reader…')}}
+        if(!tx||!tx.length)tx=parseLines(lines,kind,name);
+      }else{
+        const wb=XLSX.read(buf,/\.csv$/i.test(name)?{type:'array',raw:true}:{type:'array',cellDates:true}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''});
+        const kind=f.kind==='auto'?(isCard(name,rows.slice(0,30).flat().join(' '))?'card':'bank'):f.kind;
+        f.lines=rows.slice(0,60).map(r=>r.join(' | '));tx=parseSheet(rows,kind,name);
+      }
+      f.msg=tx.length?`${tx.length} transactions found`:'No transactions found in this layout. Try the Excel/CSV download from net banking, or copy the lines below and email them to reachout@wena.co.in.';
+      if(!tx.length)f.peek=(f.lines||[]).slice(0,60).join('\n');
+      all=all.concat(tx);
+    }catch(err){f.msg='Could not read this file ('+(err&&err.message||err)+').'}
+  }
+  drawFiles();
+  if(!all.length){busy(false);status('No transactions could be read yet. See the note under each file.');b.disabled=false;return}
+  all.forEach(t=>{if(!t.cat)t.cat=classify(t.desc,t.dir,t.kind)});
+  if(useAI()){const todo=all.filter(t=>t.cat==='unsorted');if(todo.length)try{await aiCategorise(todo)}catch(e){}}
+  TX=all.sort((a,b)=>a.date<b.date?-1:1).map((t,i)=>({...t,id:i}));
+  busy(false);status(`Done: ${TX.length} transactions analysed.`);b.disabled=false;show();
+});
+
+
+/* ---------- results ---------- */
+const CCRE=/credit card|cc payment|card payment|autopay|cred club|cred\.club|cc bill|\bcc\b|card no|cardpay|billdesk.*card/i;
+const isCCBill=t=>t.cat==='transfer'&&t.kind!=='card'&&t.dir==='out'&&CCRE.test(t.desc)&&!TX.some(x=>x.kind==='card');
+const eff=t=>isCCBill(t)?'unsorted':t.cat;
+const viaCard=t=>t.kind==='card'||isCCBill(t);
+function totals(){
+  const by={};
+  for(const T of TX){const c=eff(T);if(c==='transfer')continue;const t={...T,cat:c};const m=t.date.slice(0,7),o=by[m]||(by[m]={income:0,need:0,lifestyle:0,save:0,invest:0,unsorted:0});
+    if(t.cat==='income')o.income+=t.dir==='in'?t.amt:-t.amt;else o[t.cat]+=t.dir==='out'?t.amt:-t.amt}
+  const ms=Object.keys(by).sort(),n=ms.length||1,avg={income:0,need:0,lifestyle:0,save:0,invest:0,unsorted:0};
+  ms.forEach(m=>Object.keys(avg).forEach(k=>avg[k]+=by[m][k]/n));
+  avg.spend=avg.need+avg.lifestyle+avg.unsorted;avg.left=avg.income-avg.spend-avg.save-avg.invest;return{by,ms,n,avg};
+}
+const mLabel=m=>new Date(m+'-01T00:00').toLocaleDateString('en-IN',{month:'short',year:'2-digit'});
+function show(){
+  $('#res').hidden=false;shown=40;
+  $('#fc').innerHTML='<option value="">All categories</option>'+Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  render();$('#res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  
+}
+const key=d=>String(d).replace(/[^A-Za-z ]/g,' ').trim().split(/\s+/).filter(w=>w.length>2&&!/^(upi|neft|imps|rtgs|pos|ach|nach|txn|ref|payment|to|by|from|cr|dr|ltd|pvt|the|and|okaxis|okicici|oksbi|ybl|paytm|icici|axis|hdfc|sbi|bank|tpt)$/i.test(w)).slice(0,3).join(' ').toUpperCase()||'OTHER';
+function items(cats,pick=()=>true){const g={};for(const t of TX){const c=eff(t);if(!cats.includes(c)||!pick(t))continue;const k=isCCBill(t)?'CARD BILL PAID (upload card statement for details)':key(t.desc),sg=(c==='income')===(t.dir==='in')?1:-1;g[k]=(g[k]||0)+sg*t.amt}return Object.entries(g).filter(e=>Math.round(e[1])).sort((a,b)=>b[1]-a[1])}
+const li=(l,v,cls='')=>`<li${cls?` class="${cls}"`:''}><span>${esc(l)}</span><b>${inr(v)}</b></li>`;
+function list(arr){if(!arr.length)return'<li><span>None found</span><b>—</b></li>';const top=arr.slice(0,6).map(([k,v])=>li(k,v)).join('');return top+(arr.length>6?`</ul><details><summary>Show all ${arr.length}</summary><ul>${arr.slice(6).map(([k,v])=>li(k,v)).join('')}</ul></details><ul>`:'')}
+function dash(F,CK,avg,inc){
+  const SC={g:'var(--inv)',a:'var(--org)',r:'#d4380d'},IC={g:'✓',a:'!',r:'✕'};
+  let score=CK.length?Math.round(CK.reduce((x,c)=>x+(c.st==='g'?1:c.st==='a'?.5:0),0)/CK.length*100):0;if(F.some(f=>f.lvl==='fix'))score=Math.min(score,70);
+  const [lab,col,sub]=score>=75?['Healthy',SC.g,'Your money habits are in good shape. Keep them going.']:score>=50?['Needs attention',SC.a,'A few habits need fixing. Start with your next 3 steps.']:['Needs urgent fixing',SC.r,'Several warning signs. Start with step 1 below this week.'];
+  $('#arc').setAttribute('stroke',col);$('#arc').setAttribute('stroke-dasharray',`${score} 100`);$('#scN').textContent=score;$('#scL').textContent=lab;$('#scL').style.color=col;$('#scS').textContent=inc?sub:'Upload the account where your income comes in.';
+  const per=v=>inc>0?Math.max(0,Math.round(v/inc*100)):0,left=avg.left;
+  const R=[['Needs',per(avg.need),'var(--need)'],['Lifestyle',per(avg.lifestyle+avg.unsorted),'var(--life)'],['Save',per(avg.save+Math.max(0,left)),'var(--save)'],['Invest',per(avg.invest),'var(--inv)']];
+  if(left<0)R.push(['Overspent',per(-left),'#d4380d']);
+  const tot=Math.max(100,R.reduce((x,r)=>x+r[1],0));
+  $('#hb').innerHTML=R.filter(r=>r[1]>0).map(([l,v,c])=>`<i style="--c:${c};width:${v/tot*100}%" title="${l}">${v>=7?'₹'+v:''}</i>`).join('');
+  $('#hk').innerHTML=R.map(([l,v,c])=>`<div style="--c:${c}"><b>₹${v}</b><span>${l==='Overspent'?'spent more than you earned':'goes to '+l.toLowerCase()}</span></div>`).join('');
+  $('#ck').innerHTML=CK.map(c=>`<li style="--c:${SC[c.st]}"><span class="dot" aria-label="${c.st==='g'?'OK':c.st==='a'?'Watch':'Fix'}">${IC[c.st]}</span><span><b>${esc(c.name)}</b><small>${esc(c.plain)}</small></span><span class="v">${esc(c.show)}</span>${c.max?`<span class="mb"><i style="width:${Math.min(100,c.val/c.max*100)}%"></i><u style="left:${c.limit/c.max*100}%"></u></span>`:''}</li>`).join('');
+  const steps=F.filter(f=>f.lvl!=='good'&&f.todo).sort((a,b)=>(a.lvl==='fix'?0:1)-(b.lvl==='fix'?0:1)).slice(0,3);
+  $('#next').innerHTML=steps.length?steps.map(f=>`<li><b>${esc(f.title)}.</b> ${esc(f.todo)}</li>`).join(''):'<li>Nothing urgent. Keep saving on salary day and review your spends once a month.</li>';
+}
+function flags(by,ms,n,avg){
+  const inc=avg.income||0,P=v=>inc>0?Math.round(v/inc*100):0,F=[];
+  const sum=(re,cats=['need','lifestyle','unsorted'],pick=()=>true)=>TX.filter(t=>cats.includes(eff(t))&&t.dir==='out'&&pick(t)&&re.test(t.desc)).reduce((x,t)=>x+t.amt,0)/n;
+  const CK=[];const add=(lvl,title,why,todo,tbl)=>F.push({lvl,title,why,todo,tbl});
+  const H='fix',W='watch',G='good';
+  if(!inc){add(H,'No income found','No salary or other income was found in these statements.','Upload the bank account where your income is credited so the buckets are accurate.')}
+  else{
+  const deficit=ms.filter(m=>{const o=by[m];return o.need+o.lifestyle+o.unsorted+o.save+o.invest>o.income*1.02});
+  if(avg.left<0)add(H,'Spending more than you earn',`On average ${inr(-avg.left)} a month more goes out than comes in.`,'This gap is usually covered by a credit card, loan or savings. Cut lifestyle spends first and set a monthly spending limit.');
+  else if(deficit.length)add(W,`Overspent in ${deficit.length} of ${ms.length} months`,`Months where money out was more than income: ${deficit.map(mLabel).join(', ')}.`,'Look at what happened in those months and plan for it next time.');
+  const fin=sum(/finance charge|interest|late fee|late payment|overlimit|over limit|penal|bounce|return charge|gst on (int|fin)/i,['need','lifestyle','unsorted','transfer']);
+  if(fin>0)add(H,'Paying interest or penalty charges',`${inr(fin)} a month goes to card interest, late fees or penalty charges.`,'Pay the full card bill (not the minimum due) by the due date, and set up auto-pay for the total amount.');
+  const emi=sum(/\bemi\b|loan|finance ltd|bajaj fin|nach|ach d/i,['need','unsorted']);
+  if(P(emi)>40)add(H,'Loan EMIs are too high',`EMIs take ${P(emi)}% of income (${inr(emi)} a month). A common limit is 30–40%.`,'Avoid any new loan. Use extra money to prepay the costliest loan first.');
+  else if(P(emi)>30)add(W,'Loan EMIs are on the high side',`EMIs take ${P(emi)}% of income (${inr(emi)} a month).`,'Keep total EMIs under 30–40% of income before taking on anything new.');
+  if(P(avg.need)>50)add(H,'Needs take more than half your income',`Needs are ${P(avg.need)}% of income (${inr(avg.need)} a month); the guide is up to 50%.`,'Fixed costs like rent and EMIs leave little room. Review the biggest fixed costs and avoid adding new ones.');
+  if(P(avg.lifestyle+avg.unsorted)>30)add(H,'Lifestyle spending is high',`Lifestyle and unsorted spends are ${P(avg.lifestyle+avg.unsorted)}% of income; the guide is up to 30%.`,'Pick the 2–3 biggest lifestyle payees below and set a monthly limit for each.');
+  const si=avg.save+Math.max(0,avg.left)+avg.invest;
+  if(P(si)<10)add(H,'Very little is saved or invested',`Only ${P(si)}% of income is saved or invested; the guide is at least 20%.`,'Move a fixed amount to savings on salary day, before spending.');
+  else if(P(si)<20)add(W,'Saving less than 20%',`${P(si)}% of income is saved or invested.`,'Raise the amount moved to savings each month by a little until it reaches 20%.');
+  const idle=Math.max(0,avg.left);
+  if(P(idle)>=10&&P(avg.invest+avg.save)<15)add(W,'Money is sitting idle',`About ${inr(idle)} a month stays in the account but is not saved or invested on purpose.`,'Decide where this money should go: first an emergency fund, then your goals.');
+  const food=sum(/swiggy|zomato|eatsure|domino|pizza|mcdonald|kfc|restaurant|cafe|starbucks|dine|food/i),groc=sum(/bigbasket|blinkit|zepto|instamart|dmart|grocer|kirana|reliance fresh|more retail|milk|dairy/i);
+  if(P(food)>=8||(food>groc&&food>2000))add(W,'Lots of food delivery and eating out',`${inr(food)} a month on food delivery and eating out${groc?` vs ${inr(groc)} on groceries`:''} (${P(food)}% of income).`,'Set a weekly limit for food delivery; cooking a few more meals at home adds up fast.');
+  const shop=sum(/amazon|flipkart|myntra|ajio|nykaa|meesho|tata cliq|shoppers stop|lifestyle|westside|zara|h&m|croma|reliance digital/i);
+  if(P(shop)>=10)add(W,'Online shopping is a big expense',`${inr(shop)} a month (${P(shop)}% of income) on shopping sites.`,'Wait 48 hours before buying anything that is not a need, and remove saved cards from shopping apps.');
+  const SUBRE=/netflix|prime video|amazon prime|primevideo|hotstar|disney|spotify|youtube|sonyliv|zee5|apple\.com|itunes|google play|google one|jiocinema|audible|linkedin|gym|cult\.?fit|microsoft|office 365|adobe|canva|chatgpt|openai|zoom|dropbox|icloud|times prime|swiggy one|zomato gold|kindle|scribd|gaana|wynk|aha |alt balaji|discovery/i;
+  const sg={};for(const t of TX){if(t.dir!=='out'||!['lifestyle','unsorted','need'].includes(eff(t)))continue;const k=key(t.desc);(sg[k]=sg[k]||[]).push(t)}
+  const subs=Object.entries(sg).map(([k,a])=>{a.sort((x,y)=>x.date<y.date?-1:1);const mset=new Set(a.map(t=>t.date.slice(0,7))),l=a.at(-1),amts=a.map(t=>t.amt),same=Math.max(...amts)-Math.min(...amts)<=Math.max(50,l.amt*.1);
+    const isSub=a.some(t=>SUBRE.test(t.desc))||(eff(l)==='lifestyle'&&mset.size>=3&&same&&l.amt<=5000);
+    return isSub?{name:k,amt:l.amt,last:l.date,from:l.src,months:mset.size,month:a.reduce((x,t)=>x+t.amt,0)/n}:null}).filter(Boolean).sort((a,b)=>b.month-a.month);
+  window.SUBS=subs;
+  if(subs.length)add(W,`${subs.length} subscription${subs.length>1?'s':''} running`,`Together they cost about ${inr(subs.reduce((x,s)=>x+s.month,0))} a month.`,subs.length>=3?'Cancel the ones you have not used in the last month.':'',
+    {head:['Subscription','Amount','Last debited','Debited from','Seen in'],rows:subs.map(s=>[s.name,inr(s.amt),new Date(s.last+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),s.from,`${s.months} of ${n} months`])});
+  const atm=sum(/\batm\b|cash wdl|cash withdrawal|nwd|atw|self withdrawal/i,['need','lifestyle','unsorted']);
+  if(P(atm)>=10)add(W,'Large cash withdrawals',`${inr(atm)} a month taken out as cash, so you can't see where it went.`,'Use UPI or card where possible, or note cash spends, so the money can be tracked.');
+  const upi=TX.filter(t=>eff(t)==='unsorted'&&t.dir==='out'&&!isCCBill(t)).reduce((x,t)=>x+t.amt,0)/n;
+  if(P(upi)>=8)add(W,'Many payments are not clear',`${inr(upi)} a month (${P(upi)}% of income) went to people or places that can't be sorted, often UPI payments.`,'Sort them in the list below. If many are loans to family or friends, track them separately.');
+  const card=TX.filter(t=>viaCard(t)&&t.dir==='out'&&['need','lifestyle','unsorted'].includes(eff(t))).reduce((x,t)=>x+t.amt,0)/n;
+  if(P(card)>=35)add(W,'Heavy use of credit card',`${inr(card)} a month (${P(card)}% of income) is spent on credit cards.`,'Keep card spends within what you can pay in full each month; check your spend weekly in the card app.');
+  const sp=ms.map(m=>({m,v:by[m].need+by[m].lifestyle+by[m].unsorted})),avgS=avg.spend||1,spikes=sp.filter(x=>x.v>avgS*1.3);
+  if(spikes.length&&ms.length>=3)add(W,'Spending spikes in some months',`Spending jumped well above average in ${spikes.map(x=>mLabel(x.m)).join(', ')}.`,'Big yearly costs (travel, festivals, fees, insurance) are easier if you set aside a small amount for them every month.');
+  if(!sum(/insurance|premium|\blic\b|policy|health ins|mediclaim|star health|hdfc ergo|icici lombard|max life|term/i,['need','unsorted','lifestyle','save','invest']))add(W,'No insurance premium seen',`No health or life insurance payments appeared in these ${n} months.`,'Premiums may be paid yearly or by an employer. Check that you and your family have health and life cover.');
+  if(!avg.invest&&!avg.save)add(H,'No planned saving or investing',`No deposits, SIPs or other investments were found in these ${n} months. Any money saved is just what was left unspent.`,'Start with a small fixed amount every month on salary day; consistency matters more than size.');
+  const inc6=ms.map(m=>by[m].income),cv=inc6.length>2?Math.sqrt(inc6.reduce((x,v)=>x+(v-inc)**2,0)/inc6.length)/inc:0;
+  if(cv>.3)add(W,'Income goes up and down',`Monthly income varied a lot (from ${inr(Math.min(...inc6))} to ${inr(Math.max(...inc6))}).`,'With uneven income, budget on your lowest month and keep a bigger emergency fund.');
+  const out=P(avg.spend+avg.save+avg.invest);
+  const ck=(name,plain,val,limit,max,st,show)=>CK.push({name,plain,val,limit,max,st,show});
+  ck('Spend less than you earn','Money going out should be less than money coming in.',out,100,130,out<=100?'g':out<=110?'a':'r',`${out}% of income goes out`);
+  ck('Needs within half of income','Rent, EMIs, groceries, bills, fuel, fees.',P(avg.need),50,100,P(avg.need)<=50?'g':P(avg.need)<=60?'a':'r',`${P(avg.need)}% · safe up to 50%`);
+  ck('Lifestyle within 30%','Eating out, shopping, travel, fun.',P(avg.lifestyle+avg.unsorted),30,100,P(avg.lifestyle+avg.unsorted)<=30?'g':P(avg.lifestyle+avg.unsorted)<=40?'a':'r',`${P(avg.lifestyle+avg.unsorted)}% · safe up to 30%`);
+  ck('Save and invest at least 20%','Deposits, investments and money left unspent.',P(si),20,50,P(si)>=20?'g':P(si)>=10?'a':'r',`${P(si)}% · aim for 20% or more`);
+  ck('Loan EMIs under 30%','Monthly loan instalments.',P(emi),30,70,P(emi)<=30?'g':P(emi)<=40?'a':'r',`${P(emi)}% · safe up to 30%`);
+  ck('No card interest or late fees','Paying the full card bill on time.',fin,0,0,fin>0?'r':'g',fin>0?`${inr(fin)} a month`:'None found');
+  const insr=sum(/insurance|premium|\blic\b|policy|mediclaim|star health|ergo|lombard|max life/i,['need','unsorted','lifestyle','save','invest']);
+  ck('Insurance premium seen','Health and life cover for the family.',insr,0,0,insr>0?'g':'a',insr>0?'Yes':'Not seen');
+  if(P(avg.save+avg.invest)>=15)add(G,'Good saving habit',`${P(avg.save+avg.invest)}% of income goes into deposits and investments on purpose.`,'Keep it automatic and increase it when income rises.');
+  if(P(avg.need)<=50&&P(avg.lifestyle+avg.unsorted)<=30)add(G,'Spending is within the guide',`Needs ${P(avg.need)}% and lifestyle ${P(avg.lifestyle+avg.unsorted)}% of income.`,'');
+  }
+  dash(F,CK,avg,inc);
+  const ord={fix:0,watch:1,good:2},C={fix:'#d4380d',watch:'var(--org)',good:'var(--inv)'},T={fix:'Fix first',watch:'Watch',good:'Doing well'};
+  window.FLAGS=F.sort((a,b)=>ord[a.lvl]-ord[b.lvl]);
+  $('#flags').innerHTML=F.map(f=>`<div class="f" style="--c:${C[f.lvl]}"><span class="tg">${T[f.lvl]}</span><b>${esc(f.title)}</b><p>${esc(f.why)}</p>${f.todo?`<p class="do">${esc(f.todo)}</p>`:''}${f.tbl?`<div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr>${f.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${f.tbl.rows.map(r=>`<tr>${r.map((c,i)=>`<td${i==1?' class="n"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}</div>`).join('')||'<p class="note">Nothing worrying stands out in these statements.</p>';
+}
+function render(){
+  const{by,ms,n,avg}=totals(),inc=avg.income||0,pct=v=>inc>0?Math.round(v/inc*100):0,left=avg.left,bucket=avg.invest+Math.max(0,left),saveAll=avg.save+Math.max(0,left);
+  $('#find').textContent=left>=0
+    ?`Each month about ${inr(inc)} comes in, ${inr(avg.spend)} is spent, ${inr(saveAll)} is saved and ${inr(avg.invest)} is invested.`
+    :`Each month about ${inr(inc)} comes in, but ${inr(avg.spend)} is spent and ${inr(avg.save+avg.invest)} saved or invested — ${inr(-left)} more than income.`;
+  const files=new Set(TX.map(t=>t.src)).size;
+  $('#basis').textContent=`Based on ${n} month${n>1?'s':''}${ms.length?` (${mLabel(ms[0])} to ${mLabel(ms.at(-1))})`:''}, ${TX.length} transactions from ${files} statement${files>1?'s':''}. Big numbers are monthly averages; amounts in the lists are totals for the whole period.`;
+  const sub=(lab,cats,pick)=>{const arr=items(cats,pick),tot=arr.reduce((x,e)=>x+e[1],0);return arr.length?li(`${lab} · ${inr(tot/n)}/month`,tot,'sub')+list(arr):''};
+  const SP=['need','lifestyle','unsorted'],sumBy=pick=>items(SP,pick).reduce((x,e)=>x+e[1],0)/n,cc=sumBy(viaCard),oth=sumBy(t=>!viaCard(t));
+  $('#kpis').innerHTML=[
+   ['Income',inc,'var(--blue2)','',`<ul>${list(items(['income']))}</ul>`],
+   ['Spends',avg.spend,'var(--life)',`Credit card ${inr(cc)} · Others ${inr(oth)} a month<br>Needs ${inr(avg.need)} · Lifestyle ${inr(avg.lifestyle)}${avg.unsorted?` · Unsorted ${inr(avg.unsorted)}`:''}`,`<ul>${sub('Credit card spends',SP,viaCard)}${sub('Other spends (bank, UPI, debit card, cash)',SP,t=>!viaCard(t))}</ul>`],
+   ['Save',saveAll,'var(--save)',`Deposits ${inr(avg.save)} + left in account ${inr(Math.max(0,left))} a month`,`<ul>${list(items(['save']))}${li('Left in account (not spent or invested)',Math.max(0,left)*n,'sub')}</ul>`],
+   ['Invest',avg.invest,'var(--inv)','',`<ul>${list(items(['invest']))}</ul>`]
+  ].map(([l,v,c,e,body])=>`<div class="bk" style="--c:${c}"><h3>${l}<small>${pct(v)}% of income</small></h3><b>${inr(v)}<small style="font-size:15px;font-weight:500;color:var(--mut)"> / month</small></b><em>${l==='Income'?'':e}${e&&l!=='Income'?'<br>':''}${inr(v*n)} over ${n} month${n>1?'s':''}</em>${body.replace(/<ul><\/ul>/g,'')}</div>`).join('');
+  flags(by,ms,n,avg);
+  const max=Math.max(1,...ms.map(m=>{const o=by[m];return Math.max(o.income,o.need+o.lifestyle+o.unsorted+o.save+o.invest)}));
+  $('#months').innerHTML=ms.map(m=>{const o=by[m],left=Math.max(0,o.income-o.need-o.lifestyle-o.unsorted-o.save-o.invest),w=v=>(Math.max(0,v)/max*100).toFixed(2)+'%';
+    return`<div class="mon"><span>${mLabel(m)}</span><div class="bar" title="Income ${inr(o.income)}"><i style="--c:var(--need);width:${w(o.need)}"></i><i style="--c:var(--life);width:${w(o.lifestyle)}"></i><i style="--c:var(--uns);width:${w(o.unsorted)}"></i><i style="--c:var(--save);width:${w(o.save)}"></i><i style="--c:var(--inv);width:${w(o.invest)}"></i><i class="sur" style="width:${w(left)}"></i></div><span class="inc">Income ${inr(o.income)} · spent ${inr(o.need+o.lifestyle+o.unsorted)} · saved ${inr(o.save+left)} · invested ${inr(o.invest)}</span></div>`}).join('');
+  const M=[['Needs',pct(avg.need),50,'var(--need)','at most 50%'],['Lifestyle + unsorted',pct(avg.lifestyle+avg.unsorted),30,'var(--life)','at most 30%'],['Saved and invested',pct(saveAll+avg.invest),20,'var(--inv)','at least 20%']];
+  $('#meters').innerHTML=M.map(([l,v,g,c,t])=>`<div class="meter"><p><span>${l}</span><b>${v}% <small style="color:var(--mut);font-weight:400">guide ${t}</small></b></p><div class="track"><i style="--c:${c};width:${Math.min(100,Math.max(0,v))}%"></i><u style="left:${g}%"></u></div></div>`).join('');
+  $('#bucket').innerHTML=`<p>Your monthly investment bucket</p><b>${inr(bucket)}</b>
+   <p>${inr(avg.invest)} already goes into investments each month${left>0?`, and about ${inr(left)} is left over that is not yet put to work.`:'.'}</p>
+   <p>At 20% of income the bucket would be ${inr(inc*.2)} a month.</p>
+   <p>Emergency-fund target (6 months of needs): ${inr(avg.need*6)}. Many people build this first.</p>`;
+  table();
+}
+function table(){
+  const q=$('#q').value.toLowerCase(),fc=$('#fc').value,rows=TX.filter(t=>(!fc||t.cat===fc)&&(!q||t.desc.toLowerCase().includes(q)));
+  $('#tb').innerHTML=rows.slice(0,shown).map(t=>`<tr><td style="white-space:nowrap">${esc(t.date)}</td><td>${esc(t.desc)}</td><td class="n${t.dir==='in'?' in':''}">${t.dir==='in'?'+':'−'}${inr(t.amt)}</td><td><select data-id="${t.id}" aria-label="Category">${Object.entries(CATS).map(([k,v])=>`<option value="${k}"${k===t.cat?' selected':''}>${v}</option>`).join('')}</select></td><td>${esc(t.src)}</td></tr>`).join('')||'<tr><td colspan="5">No transactions match.</td></tr>';
+  $('#more').hidden=rows.length<=shown;
+}
+$('#tb').addEventListener('change',e=>{const id=e.target.dataset.id;if(id==null)return;TX[+id].cat=e.target.value;render()});
+$('#q').addEventListener('input',()=>{shown=40;table()});$('#fc').addEventListener('change',()=>{shown=40;table()});
+$('#more').addEventListener('click',()=>{shown+=100;table()});
+$('#pdf').addEventListener('click',()=>{document.querySelectorAll('#res details').forEach(d=>d.open=true);window.print()});
+$('#reset').addEventListener('click',()=>{TX=[];files=[];drawFiles();status('');$('#res').hidden=true;window.scrollTo(0,0)});
+$('#copy').addEventListener('click',async e=>{
+  const{n,avg}=totals(),saveAll=avg.save+Math.max(0,avg.left);
+  const txt=`My money snapshot (monthly average over ${n} months)\nIncome: ${inr(avg.income)}\nSpends: ${inr(avg.spend)} (needs ${inr(avg.need)}, lifestyle ${inr(avg.lifestyle)}${avg.unsorted?`, unsorted ${inr(avg.unsorted)}`:''})\nSave: ${inr(saveAll)}\nInvest: ${inr(avg.invest)}${(window.FLAGS||[]).filter(f=>f.lvl!=='good').length?'\n\nWhat needs fixing:\n'+window.FLAGS.filter(f=>f.lvl!=='good').map(f=>'- '+f.title+': '+f.why).join('\n'):''}${(window.SUBS||[]).length?'\n\nSubscriptions:\n'+window.SUBS.map(s=>`- ${s.name}: ${inr(s.amt)}, last debited ${s.last} from ${s.from}`).join('\n'):''}\nEmergency-fund target: ${inr(avg.need*6)}\n— WENA Money Snapshot, www.wena.co.in`;
+  try{await navigator.clipboard.writeText(txt);e.target.textContent='Copied'}catch(err){e.target.textContent='Copy not allowed here'}
+  setTimeout(()=>e.target.textContent='Copy summary',2000);
+});
+}
+</script>
+</body></html>
