@@ -92,7 +92,7 @@ PAGES = {
                crumbs(('Home', SITE + '/'), ('Store', SITE + '/store.html'))]),
     'partners.html': dict(
         path='/partners.html', title='Financial Implementation Partners in India | WENA',
-        desc='After a WENA session, get help acting on it: vetted CAs, SEBI-registered advisers, IRDAI-licensed advisors and advocates, with fees agreed upfront.',
+        desc='After a WENA session, get help from vetted CAs, SEBI-registered advisers, IRDAI-licensed advisors and advocates. WENA takes no referral fees.',
         graph=[{'@type': 'Service', 'name': 'WENA Implementation Partners', 'serviceType': 'Referral to vetted financial professionals',
                 'provider': ORG_REF, 'areaServed': {'@type': 'Country', 'name': 'India'}, 'url': SITE + '/partners.html'},
                crumbs(('Home', SITE + '/'), ('Implementation Partners', SITE + '/partners.html'))]),
