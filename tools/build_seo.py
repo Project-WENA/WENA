@@ -36,8 +36,8 @@ ORG = {
     '@type': ['Organization', 'EducationalOrganization'], '@id': SITE + '/#organization',
     'name': 'WENA', 'legalName': 'WENA', 'alternateName': [f'WENA - {FULL}', FULL],
     'url': SITE + '/', 'logo': LOGO, 'image': OG_IMAGE,
-    'slogan': 'Spreading Financial Wellness across India',
-    'description': 'WENA runs sponsored educational financial awareness sessions and programs for students, employees, business owners, retirees, communities and families across India.',
+    'slogan': 'Financial wellness for women across India',
+    'description': 'WENA runs sponsored educational financial awareness sessions that teach women across India to plan their own finances: working women, women teachers, young women at college, women founders and workers, and community groups.',
     'email': 'reachout@wena.co.in', 'telephone': '+91-9599299830',
     'address': {'@type': 'PostalAddress', 'streetAddress': '207, C2 Building, Plot 14, Sector 22, Dwarka',
                 'addressLocality': 'New Delhi', 'postalCode': '110075', 'addressRegion': 'Delhi', 'addressCountry': 'IN'},
@@ -56,12 +56,11 @@ BOOK = {'@type': 'Book', 'name': "Start Small, Grow Big: Fintara's Financial Jou
 WEBSITE = {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'WENA',
            'alternateName': FULL, 'publisher': ORG_REF, 'inLanguage': 'en-IN'}
 
-PROGRAMS = [('students', 'Student Financial Wellness', 'Final-year college students'),
-            ('employees', 'Employee Financial Wellness', 'Corporate & IT teams, frontline workforce, teachers & school staff'),
-            ('business-owners', 'Business Owner Financial Wellness', 'MSME owners, founders, self-employed professionals & gig workers'),
-            ('retirees', 'Retiree Financial Wellness', 'Pre-retirees, retirees & senior citizens'),
-            ('communities', 'Community Financial Wellness', 'NGOs, SHGs, resident groups & homemakers'),
-            ('individuals', 'Financial Wellness for Individuals & Families', 'Individuals and families planning their finances')]
+PROGRAMS = [('corporates', 'Financial wellness for working women', "Working women and women's networks at corporates"),
+            ('schools', 'Financial wellness for women teachers & staff', 'Women teachers and school staff'),
+            ('colleges', 'First-salary ready: financial independence for young women', 'Final-year women students at colleges and universities'),
+            ('msmes', 'Financial wellness for women founders and women workers', 'Women founders and women workers at MSMEs'),
+            ('ngos', 'Practical financial skills for women in communities', 'SHG members, homemakers and community groups via NGOs and CSR partners')]
 
 
 def crumbs(*items):
@@ -71,12 +70,12 @@ def crumbs(*items):
 
 PAGES = {
     'index.html': dict(
-        path='/', title='WENA | Financial Wellness Sessions & Programs across India',
-        desc='WENA (Wellness Education Network & Alliance) runs sponsored financial wellness sessions for employees, students, business owners and communities across India.',
+        path='/', title='WENA | Financial Wellness for Women across India',
+        desc='WENA (Wellness Education Network & Alliance) runs sponsored financial wellness sessions that teach working women, teachers, students, women founders and communities to plan their own finances.',
         graph=[ORG, FOUNDER, WEBSITE, BOOK]),
     'programs.html': dict(
-        path='/programs.html', title='Financial Wellness Programs for Every Life Stage | WENA',
-        desc='Six financial wellness programs for students, employees, business owners, retirees, communities and families, in sponsored sessions for groups of 30+.',
+        path='/programs.html', title='Financial Wellness Programs for Women | WENA',
+        desc='Five financial wellness programs for women at corporates, schools, colleges, MSMEs and communities: 45–60 minute sponsored sessions for groups of 30+.',
         graph=[{'@type': 'ItemList', 'name': 'WENA financial wellness programs', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'item': {
                 '@type': 'Service', 'name': n, 'serviceType': 'Financial wellness education',
@@ -90,6 +89,12 @@ PAGES = {
         graph=[{'@type': 'CollectionPage', 'name': 'WENA Store', 'url': SITE + '/store.html', 'isPartOf': {'@id': SITE + '/#website'},
                 'about': 'Financial wellness planners, trackers, checklists and kits'},
                crumbs(('Home', SITE + '/'), ('Store', SITE + '/store.html'))]),
+    'resources.html': dict(
+        path='/resources.html', title='Financial Wellness Resources for Women | WENA',
+        desc='Guides, the WENA WhatsApp circle, the Money Health Check, the book Start Small, Grow Big, planners and an expert circle to help women keep going after a session.',
+        graph=[{'@type': 'CollectionPage', 'name': 'WENA Resources', 'url': SITE + '/resources.html', 'isPartOf': {'@id': SITE + '/#website'},
+                'about': 'Financial wellness guides, tools and community for women'},
+               crumbs(('Home', SITE + '/'), ('Resources', SITE + '/resources.html'))]),
     'partners.html': dict(
         path='/partners.html', title='Financial Implementation Partners in India | WENA',
         desc='After a WENA session, get help from vetted CAs, SEBI-registered advisers, IRDAI-licensed advisors and advocates. WENA takes no referral fees.',
@@ -272,7 +277,7 @@ def post_page(p, posts):
 <header>
   <div class="container wide">
     <a href="../index.html" class="logo"><img src="../assets/logo-360.png" alt="WENA logo" width="78" height="52"><span>{esc(FULL)}</span></a>
-    <nav aria-label="Main"><a href="../index.html">Home</a><a href="../programs.html">Programs</a><a href="../store.html">Store</a><a href="../blog.html">Blog</a><a href="../index.html#contact">Contact</a></nav>
+    <nav aria-label="Main"><a href="../index.html">Home</a><a href="../programs.html">Programs</a><a href="../resources.html">Resources</a><a href="../blog.html">Blog</a><a href="../index.html#contact">Contact</a></nav>
   </div>
 </header>
 <main class="container">
@@ -359,7 +364,7 @@ def main(pages=False):
 
     # sitemap
     today = dt.date.today().isoformat()
-    urls = [('/', today, '1.0'), ('/programs.html', today, '0.9'), ('/store.html', today, '0.7'),
+    urls = [('/', today, '1.0'), ('/programs.html', today, '0.9'), ('/resources.html', today, '0.8'), ('/store.html', today, '0.5'),
             ('/partners.html', today, '0.7'), ('/blog.html', posts[0]['modified'].date().isoformat() if posts else today, '0.8'),
             ('/privacy.html', today, '0.2')]
     urls += [(f"/blog/{urllib.parse.quote(p['slug'])}.html", p['modified'].date().isoformat(), '0.6') for p in posts]
