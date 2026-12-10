@@ -1,7 +1,7 @@
 ---
 title: Why Financial Wellness Matters at Work: A Guide for HR, L&D and D&I Leaders
 date: 2026-12-10T12:10
-image: /assets/img/woman-professional-office.jpg
+image: /assets/img/corporate-woman-laptop.jpg
 excerpt: Financial stress follows employees to work. Learn how financial wellness education supports productivity, retention and women's inclusion, and how to run it well.
 ---
 

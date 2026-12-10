@@ -1,7 +1,7 @@
 ---
 title: NPS Explained Simply: Is the National Pension System Right for You?
 date: 2026-12-10T10:00
-image: /assets/img/msme-woman-founder.jpg
+image: /assets/img/sessions/gitm-nitu-options.jpg
 excerpt: The National Pension System is a government-regulated retirement scheme. Understand how it works, its tiers, its choices and who it suits.
 ---
 

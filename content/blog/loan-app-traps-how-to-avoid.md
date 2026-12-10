@@ -1,7 +1,7 @@
 ---
 title: Instant Loan App Traps: Warning Signs and How to Borrow Safely
 date: 2026-12-10T10:50
-image: /assets/img/msme-woman-founder.jpg
+image: /assets/img/woman-leading-session.jpg
 excerpt: Instant loan apps can trap borrowers with hidden charges and harassment. Learn how to spot unsafe lenders, check if a lender is legitimate and what to do if you are stuck.
 ---
 
