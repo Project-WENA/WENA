@@ -236,6 +236,21 @@ def load_posts():
     return posts
 
 
+def blog_strip_html(posts):
+    """Auto-scrolling strip of blog cards (thumbnail + title) for the home and resources pages."""
+    def card(p, hidden):
+        url = f"blog/{urllib.parse.quote(p['slug'])}.html"
+        img = rel_img(p['image']) if p['image'] else 'assets/og-image.jpg'
+        ah = ' aria-hidden="true" tabindex="-1"' if hidden else ''
+        alt = '' if hidden else esc(p['title'])
+        return (f'<a class="blog-card-s" href="{url}"{ah}><span class="bcs-img"><img src="{esc(img)}" alt="{alt}" loading="lazy"></span>'
+                f'<span class="bcs-body"><span class="bcs-date">{p["date"].strftime("%d %b %Y")}</span>'
+                f'<span class="bcs-title">{esc(p["title"])}</span><span class="bcs-more">Read article →</span></span></a>')
+    items = posts[:30]
+    track = ''.join(card(p, False) for p in items) + ''.join(card(p, True) for p in items)
+    return f'<div class="blog-strip"><div class="blog-track">{track}</div></div>'
+
+
 ARTICLE_CSS = open(os.path.join(ROOT, 'tools', 'article.css'), encoding='utf-8').read() if os.path.exists(os.path.join(ROOT, 'tools', 'article.css')) else ''
 
 
@@ -361,6 +376,16 @@ def main(pages=False):
             out = re.sub(r'(<!-- BLOG-LIST:START -->).*?(<!-- BLOG-LIST:END -->)',
                          lambda m: m.group(1) + '\n' + blog_list_html(posts) + '\n' + m.group(2), out, flags=re.S)
         write(fn, out)
+
+    # auto-scrolling blog strip on the home and resources pages
+    for fn in ('index.html', 'resources.html'):
+        fp = os.path.join(ROOT, fn)
+        if os.path.exists(fp):
+            src = open(fp, encoding='utf-8').read()
+            out = re.sub(r'(<!-- BLOG-STRIP:START -->).*?(<!-- BLOG-STRIP:END -->)',
+                         lambda m: m.group(1) + blog_strip_html(posts) + m.group(2), src, flags=re.S)
+            if out != src:
+                write(fn, out)
 
     # sitemap
     today = dt.date.today().isoformat()

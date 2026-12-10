@@ -1,7 +1,7 @@
 ---
 title: How to Set Financial Goals That You Will Actually Reach
 date: 2026-12-10T11:10
-image: /assets/img/corporate-woman-laptop.jpg
+image: /assets/img/sessions/gitm-audience-notes.jpg
 excerpt: Vague wishes rarely become reality. A simple, step-by-step method to turn your plans into clear financial goals with amounts, dates and monthly actions.
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Understanding Your Salary Slip: CTC, Gross, Net and Every Line in Between
 date: 2026-12-10T09:30
-image: /assets/img/college-women-laptop.jpg
+image: /assets/img/sessions/sunrise-women-teachers.jpg
 excerpt: Your CTC is not what reaches your bank account. Learn what each part of a salary slip means and how to use it to plan your finances better.
 ---
 

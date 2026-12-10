@@ -1,5 +1,5 @@
 ---
-title: Money Mistakes Women in India Face — & How to Build Clarity
+title: Financial Mistakes Women in India Face — & How to Build Clarity
 date: 2026-08-20T15:58
 image: /assets/uploads/Screenshot 2026-08-26 at 2.12.11 PM.png
 excerpt: Spot pink tax, gold habits, and debt traps early—with practical steps for financial clarity and confidence. Unbiased education from WENA.

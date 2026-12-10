@@ -1,7 +1,7 @@
 ---
 title: A Household Budget That Works for Indian Families: The 50-30-20 Method, Adapted
 date: 2026-12-10T11:20
-image: /assets/img/teacher-tablet.jpg
+image: /assets/img/msme-woman-founder.jpg
 excerpt: Budgeting is not about cutting every pleasure. Learn a simple, flexible way to plan your family's monthly spending and saving that fits Indian household realities.
 ---
 

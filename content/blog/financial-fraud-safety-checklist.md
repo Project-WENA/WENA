@@ -1,7 +1,7 @@
 ---
 title: Financial Fraud Safety Checklist: UPI, KYC, Investment and Job Scams
 date: 2026-12-10T10:40
-image: /assets/img/college-women-laptop.jpg
+image: /assets/img/sessions/gitm-nitu-evaluation.jpg
 excerpt: Fraudsters target trust, urgency and fear. Learn the most common financial scams in India, the warning signs and exactly what to do if you are targeted.
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Women Entrepreneurs: How to Separate Business and Personal Finances
 date: 2026-12-10T11:50
-image: /assets/img/msme-woman-founder.jpg
+image: /assets/img/woman-professional-office.jpg
 excerpt: Mixing business and household finances is the most common financial mistake in small businesses. A practical guide for women founders to separate, track and grow.
 ---
 

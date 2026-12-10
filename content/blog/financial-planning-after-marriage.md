@@ -1,7 +1,7 @@
 ---
 title: Financial Planning After Marriage: 10 Conversations Every Couple Should Have
 date: 2026-12-10T11:30
-image: /assets/img/woman-leading-session.jpg
+image: /assets/img/sessions/sunrise-women-teachers.jpg
 excerpt: Marriage brings two financial lives together. These ten practical conversations help couples plan as a team while each partner stays informed and independent.
 ---
 

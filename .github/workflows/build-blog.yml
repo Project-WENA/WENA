@@ -25,5 +25,5 @@ jobs:
         run: |
           git config user.name "wena-site-bot"
           git config user.email "reachout@wena.co.in"
-          git add blog blog.html sitemap.xml
+          git add blog blog.html sitemap.xml index.html resources.html
           git diff --cached --quiet || (git commit -m "Rebuild blog pages and sitemap" && git push)

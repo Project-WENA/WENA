@@ -1,7 +1,7 @@
 ---
 title: Government Schemes Every Woman Should Know: Pension, Insurance and Savings
 date: 2026-12-10T10:30
-image: /assets/img/woman-leading-session.jpg
+image: /assets/img/sessions/gitm-audience-women.jpg
 excerpt: A plain-language guide to key central government schemes for pension, life and accident insurance, and savings that women and families can use.
 ---
 
