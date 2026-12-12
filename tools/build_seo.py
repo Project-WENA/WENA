@@ -39,7 +39,7 @@ ORG = {
     'slogan': 'Financial wellness for women across India',
     'description': 'WENA runs sponsored educational financial awareness sessions that teach women across India to plan their own finances: working women, women teachers, young women at college, women founders and workers, and community groups.',
     'email': 'reachout@wena.co.in', 'telephone': '+91-9599299830',
-    'address': {'@type': 'PostalAddress', 'streetAddress': '207, C2 Building, Plot 14, Sector 22, Dwarka',
+    'address': {'@type': 'PostalAddress', 'streetAddress': 'C-207, Dream Apartments, Plot 14, Sector 22, Dwarka',
                 'addressLocality': 'New Delhi', 'postalCode': '110075', 'addressRegion': 'Delhi', 'addressCountry': 'IN'},
     'areaServed': {'@type': 'Country', 'name': 'India'},
     'foundingDate': '2024',
