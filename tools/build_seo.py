@@ -63,6 +63,26 @@ PROGRAMS = [('corporates', 'Financial wellness for working women', "Working wome
             ('ngos', 'Practical financial skills for women in communities', 'SHG members, homemakers and community groups via NGOs and CSR partners')]
 
 
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location('build_landing', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_landing.py'))
+_bl = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_bl)
+LANDING = _bl.LANDING
+LANDING_SEO = {
+    'financial-wellness-for-employees.html': dict(
+        title='Financial Wellness Workshop for Women Employees in India | WENA',
+        desc="Sponsored financial wellness workshops for corporate HR: 45–60 min sessions for women employees and women's networks, on-site or online across India. Ideal for Women's Day. Education only.",
+        service='Financial wellness workshop for employees', audience='Corporate HR, L&D and DEI teams; working women'),
+    'financial-literacy-for-schools.html': dict(
+        title='Financial Literacy Workshop for Teachers & School Staff | WENA',
+        desc='Sponsored financial literacy workshops for school teachers and staff across India: budgeting, insurance, EPF/NPS, investing basics and fraud safety. 45–60 min, Hindi or English.',
+        service='Financial literacy workshop for teachers', audience='School principals and management; teachers and school staff'),
+    'financial-literacy-for-colleges.html': dict(
+        title='Financial Literacy Workshop for College Students | WENA',
+        desc="Sponsored financial literacy sessions for colleges and universities across India: first-salary planning, saving, investing basics, credit and scam safety. For placement cells and Women's Development Cells.",
+        service='Financial literacy workshop for college and university students', audience='College and university principals, placement cells, IQAC and Women\'s Development Cells; final-year students'),
+}
+
+
 def crumbs(*items):
     return {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
@@ -70,12 +90,12 @@ def crumbs(*items):
 
 PAGES = {
     'index.html': dict(
-        path='/', title='WENA | Financial Wellness for Women across India',
-        desc='WENA (Wellness Education Network & Alliance) runs sponsored financial wellness sessions that teach working women, teachers, students, women founders and communities to plan their own finances.',
+        path='/', title='WENA | Financial Wellness & Literacy Workshops for Women in India',
+        desc='WENA (Wellness Education Network & Alliance) runs sponsored financial wellness and financial literacy workshops for corporates, schools, colleges and universities across India, teaching women to plan their own finances.',
         graph=[ORG, FOUNDER, WEBSITE, BOOK]),
     'programs.html': dict(
-        path='/programs.html', title='Financial Wellness Programs for Women | WENA',
-        desc='Five financial wellness programs for women at corporates, schools, colleges, MSMEs and communities: 45–60 minute sponsored sessions for groups of 30+.',
+        path='/programs.html', title='Financial Wellness Programs for Corporates, Schools & Colleges | WENA',
+        desc='Five financial wellness programs for women at corporates, schools, colleges and universities, MSMEs and communities across India: 45–60 minute sponsored sessions for groups of 30+.',
         graph=[{'@type': 'ItemList', 'name': 'WENA financial wellness programs', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'item': {
                 '@type': 'Service', 'name': n, 'serviceType': 'Financial wellness education',
@@ -116,6 +136,17 @@ PAGES = {
         path='/blog.html', title='Article | WENA Blog', desc='Financial wellness article from the WENA blog.',
         graph=None, robots='noindex, follow', canonical=False),
 }
+
+for _d in LANDING:
+    _m = LANDING_SEO[_d['file']]
+    _url = f"{SITE}/{_d['file']}"
+    PAGES[_d['file']] = dict(path='/' + _d['file'], title=_m['title'], desc=_m['desc'], graph=[
+        {'@type': 'Service', '@id': _url + '#service', 'name': _m['service'], 'serviceType': 'Financial wellness education',
+         'description': _m['desc'], 'provider': ORG_REF, 'url': _url,
+         'audience': {'@type': 'Audience', 'audienceType': _m['audience']},
+         'areaServed': {'@type': 'Country', 'name': 'India'}, 'availableLanguage': ['English', 'Hindi']},
+        {'@type': 'FAQPage', '@id': _url + '#faq', 'mainEntity': _bl.faq_graph(_d)},
+        crumbs(('Home', SITE + '/'), ('Programs', SITE + '/programs.html'), (_d['crumb'], _url))])
 
 
 def esc(s):
@@ -310,6 +341,7 @@ def post_page(p, posts):
     <h2>Bring this to your team</h2>
     <p>WENA runs sponsored educational financial awareness sessions for workplaces, colleges, business groups and communities (30+ participants).</p>
     <a class="btn" href="../index.html#contact">Request a session</a>
+    <p class="for-orgs">For organisations: <a href="../financial-wellness-for-employees.html">Corporate HR</a> · <a href="../financial-literacy-for-schools.html">Schools</a> · <a href="../financial-literacy-for-colleges.html">Colleges &amp; universities</a></p>
   </aside>
   {f'<section class="more"><h2>More from the WENA blog</h2><ul>{more}</ul></section>' if more else ''}
   <p class="disclaimer">This article is for education only and is not investment, tax or legal advice.</p>
@@ -389,7 +421,8 @@ def main(pages=False):
 
     # sitemap
     today = dt.date.today().isoformat()
-    urls = [('/', today, '1.0'), ('/programs.html', today, '0.9'), ('/resources.html', today, '0.8'), ('/store.html', today, '0.5'),
+    urls = [('/', today, '1.0'), ('/programs.html', today, '0.9'), ('/financial-wellness-for-employees.html', today, '0.9'),
+            ('/financial-literacy-for-schools.html', today, '0.9'), ('/financial-literacy-for-colleges.html', today, '0.9'), ('/resources.html', today, '0.8'), ('/store.html', today, '0.5'),
             ('/partners.html', today, '0.7'), ('/blog.html', posts[0]['modified'].date().isoformat() if posts else today, '0.8'),
             ('/privacy.html', today, '0.2')]
     urls += [(f"/blog/{urllib.parse.quote(p['slug'])}.html", p['modified'].date().isoformat(), '0.6') for p in posts]
