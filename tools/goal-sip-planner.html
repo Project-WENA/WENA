@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WENA | Goal-First SIP Planner</title>
+  <style>
+    :root {
+      --navy: #0f2342;
+      --blue: #1d5fd6;
+      --sky: #eff6ff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #dbe4f0;
+      --mint: #0d9488;
+      --amber: #d97706;
+      --coral: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    body { background: #f4f7fb; color: var(--ink); }
+
+    .nav {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .logo-slot {
+      display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy);
+    }
+    .logo-img {
+      width: 42px; height: 42px; border-radius: 10px; object-fit: contain;
+    }
+    .logo-slot strong { display: block; font-size: 15px; }
+    .logo-slot small { display: block; font-size: 11px; color: var(--muted); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .xp-chip {
+      background: var(--sky); color: var(--blue); border: 1px solid #bfdbfe;
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--navy); color: #fff; border: none; border-radius: 10px;
+      padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+      text-decoration: none;
+    }
+    .cta-btn:hover { background: var(--blue); }
+
+    .wrap { max-width: 1100px; margin: 26px auto; padding: 0 18px 56px; }
+
+    /* Goal-First Hero & Steps */
+    .hero-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px; margin-bottom: 18px;
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 6px;
+    }
+    h1 { font-size: 28px; line-height: 1.15; color: var(--navy); margin-bottom: 8px; }
+    .lead { color: var(--muted); font-size: 14px; max-width: 72ch; }
+
+    .goal-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .goal-pill {
+      background: #f8fafc; border: 1px solid var(--line); color: var(--navy);
+      padding: 9px 14px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .goal-pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .flow-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px;
+    }
+    @media (max-width: 820px) { .flow-strip { grid-template-columns: 1fr 1fr; } }
+    .flow-step {
+      background: var(--sky); border: 1px solid #bfdbfe; border-radius: 12px; padding: 10px 12px;
+      font-size: 12px; color: var(--navy);
+    }
+    .flow-step strong { display: block; color: var(--blue); font-size: 11px; text-transform: uppercase; }
+
+    /* Main Grid */
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px;
+    }
+    .slider-row { margin-bottom: 16px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .slider-head span:last-child { color: var(--blue); font-weight: 800; }
+    input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    /* Dial */
+    .dial-box { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 14px; }
+    .dial-svg { width: 240px; height: 138px; overflow: visible; }
+    #needle { transform-origin: 120px 124px; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .readout { font-size: 28px; font-weight: 800; color: var(--navy); margin-top: -6px; }
+    .tag { margin-top: 6px; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--sky); color: var(--blue); }
+
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tile { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 13px; }
+    .tile small { display: block; font-size: 11px; color: var(--muted); }
+    .tile strong { display: block; font-size: 16px; color: var(--navy); margin-top: 3px; }
+    .tile.hi { background: var(--sky); border-color: #bfdbfe; }
+    .tile.hi strong { color: var(--blue); }
+
+    .note {
+      margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+      background: #f0f9ff; border: 1px solid #bae6fd; color: #0c4a6e; font-size: 13px;
+    }
+
+    /* Novice Takeaway at bottom of screen */
+    .takeaway-bar {
+      margin-top: 18px;
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--blue);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .takeaway-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--blue); margin-bottom: 4px; }
+    .takeaway-text { font-size: 14px; color: var(--navy); font-weight: 500; max-width: 78ch; }
+    .takeaway-pill { background: var(--sky); color: var(--blue); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+
+    .footer-note {
+      margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 12px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo-slot" href="/">
+      <img class="logo-img" src="/wena%20logo.png" alt="WENA - Wellness Education Network Alliance" />
+      <div>
+        <strong>WENA</strong>
+        <small>Wellness Education Network Alliance</small>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <span class="xp-chip" id="xpChip">Goals Explored: 1/4</span>
+      <a class="cta-btn" href="/financial-wellness-for-employees.html">
+        Book 1-Hr Wellness Session
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-card">
+      <div class="eyebrow">WENA Goal-First SIP Planner</div>
+      <h1>Start With a Goal. See Your Monthly SIP After Inflation.</h1>
+      <p class="lead">
+        This portal teaches one simple habit: pick a real life goal, adjust it for inflation, subtract what your existing savings will grow into, and find the monthly SIP needed for your time horizon.
+      </p>
+
+      <div class="goal-pills" id="goalPills">
+        <button class="goal-pill active" data-goal="education">🎓 Higher Education</button>
+        <button class="goal-pill" data-goal="home">🏡 Home Down Payment</button>
+        <button class="goal-pill" data-goal="medical">🩺 Medical / Family Reserve</button>
+        <button class="goal-pill" data-goal="sabbatical">🧭 Career Sabbatical / Early Freedom</button>
+      </div>
+
+      <div class="flow-strip">
+        <div class="flow-step"><strong>1. Goal Today</strong>What it costs right now</div>
+        <div class="flow-step"><strong>2. Time + Inflation</strong>Future price tag</div>
+        <div class="flow-step"><strong>3. Existing Corpus</strong>What current savings cover</div>
+        <div class="flow-step"><strong>4. Monthly SIP</strong>Gap funded by new SIPs</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="eyebrow">Step-by-Step Inputs</div>
+        <div id="sliders"></div>
+      </div>
+
+      <div class="panel">
+        <div class="dial-box">
+          <svg class="dial-svg" viewBox="0 0 240 138">
+            <path d="M 24 124 A 96 96 0 0 1 82 36" fill="none" stroke="#0d9488" stroke-width="16" stroke-linecap="round"/>
+            <path d="M 88 33 A 96 96 0 0 1 152 33" fill="none" stroke="#d97706" stroke-width="16" stroke-linecap="round"/>
+            <path d="M 158 36 A 96 96 0 0 1 216 124" fill="none" stroke="#dc2626" stroke-width="16" stroke-linecap="round"/>
+            <g id="needle" transform="rotate(-45)">
+              <polygon points="120,34 115,124 125,124" fill="#0f2342"/>
+              <circle cx="120" cy="124" r="9" fill="#1d5fd6"/>
+            </g>
+          </svg>
+          <div class="readout" id="sipReadout">₹0 / mo</div>
+          <div class="tag" id="sipTag">Required Monthly SIP</div>
+        </div>
+
+        <div class="tiles" id="tiles"></div>
+        <div class="note" id="note"></div>
+      </div>
+    </section>
+
+    <!-- Novice Learner Summary Takeaway at the bottom of the screen -->
+    <section class="takeaway-bar" aria-live="polite">
+      <div>
+        <div class="takeaway-label">Novice Takeaway · Why This Order Matters</div>
+        <p class="takeaway-text" id="noviceTakeaway"></p>
+      </div>
+      <span class="takeaway-pill" id="goalBadge">Goal 1 of 4</span>
+    </section>
+
+    <div class="footer-note">
+      <span>WENA Educational Awareness · Unbiased math only (no product pitches).</span>
+      <span>Illustrative estimates only—not personalized investment advice.</span>
+    </div>
+  </main>
+
+  <script>
+    const fmt = (n) => {
+      if (!isFinite(n) || n <= 0) return "₹0";
+      if (Math.abs(n) >= 1e7) return "₹" + (n / 1e7).toFixed(2) + " Cr";
+      if (Math.abs(n) >= 1e5) return "₹" + (n / 1e5).toFixed(2) + " L";
+      return "₹" + Math.round(n).toLocaleString("en-IN");
+    };
+
+    const GOALS = {
+      education: {
+        badge: "Education Goal",
+        goalToday: 2000000, years: 12, inflation: 8, corpus: 400000, expReturn: 11.5,
+        takeaway: "Don't pick a SIP amount out of thin air. First inflate today's tuition to the admission year, subtract what your existing corpus will grow into, and only then size the monthly SIP."
+      },
+      home: {
+        badge: "Home Goal",
+        goalToday: 2500000, years: 7, inflation: 6.5, corpus: 600000, expReturn: 10,
+        takeaway: "Shorter timelines give compounding less room to rescue a big goal. If the required SIP feels heavy, either raise your existing corpus or extend the target horizon."
+      },
+      medical: {
+        badge: "Reserve Goal",
+        goalToday: 1000000, years: 5, inflation: 9, corpus: 300000, expReturn: 8.5,
+        takeaway: "Healthcare and family reserves inflate fast, yet you usually want lower volatility. A modest existing corpus already lowers the monthly SIP pressure."
+      },
+      sabbatical: {
+        badge: "Freedom Goal",
+        goalToday: 5000000, years: 15, inflation: 6, corpus: 1500000, expReturn: 12,
+        takeaway: "Your existing corpus acts as a head start. More years let both your corpus and monthly SIP do heavier lifting—provided your expected return stays realistic."
+      }
+    };
+
+    const SLIDERS = [
+      { k: "goalToday", label: "1. Goal Cost Today (₹)", min: 300000, max: 20000000, step: 100000, f: v => fmt(v), hint: "What this goal would cost if you bought it today." },
+      { k: "years", label: "2. Time Horizon (Years)", min: 1, max: 30, step: 1, f: v => v + " yrs", hint: "How many years until you need the money." },
+      { k: "inflation", label: "3. Expected Inflation (%/yr)", min: 3, max: 14, step: 0.5, f: v => v + "%", hint: "How fast this goal's price tag rises each year." },
+      { k: "corpus", label: "4. Existing Corpus (₹)", min: 0, max: 15000000, step: 100000, f: v => fmt(v), hint: "Savings already earmarked for this goal." },
+      { k: "expReturn", label: "5. Expected Return (%/yr)", min: 5, max: 16, step: 0.5, f: v => v + "%", hint: "Illustrative annual return assumption for your plan." }
+    ];
+
+    let state = { ...GOALS.education };
+    const seen = new Set(["education"]);
+
+    function renderSliders() {
+      document.getElementById("sliders").innerHTML = SLIDERS.map(s => `
+        <div class="slider-row">
+          <div class="slider-head"><span>${s.label}</span><span id="lbl_${s.k}">${s.f(state[s.k])}</span></div>
+          <input type="range" id="in_${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${state[s.k]}" />
+          <div class="hint">${s.hint}</div>
+        </div>
+      `).join("");
+
+      SLIDERS.forEach(s => {
+        const el = document.getElementById("in_" + s.k);
+        el.oninput = () => {
+          state[s.k] = +el.value;
+          document.getElementById("lbl_" + s.k).textContent = s.f(state[s.k]);
+          compute();
+        };
+      });
+    }
+
+    function compute() {
+      const futureGoal = state.goalToday * Math.pow(1 + state.inflation / 100, state.years);
+      const grownCorpus = state.corpus * Math.pow(1 + state.expReturn / 100, state.years);
+      const remainingGap = Math.max(0, futureGoal - grownCorpus);
+
+      const r = state.expReturn / 100 / 12;
+      const n = state.years * 12;
+      const sipFactor = (((Math.pow(1 + r, n) - 1) / r) * (1 + r));
+      const requiredSip = remainingGap > 0 ? remainingGap / sipFactor : 0;
+      const corpusShare = futureGoal > 0 ? Math.min(100, (grownCorpus / futureGoal) * 100) : 0;
+
+      // Dial reflects monthly SIP intensity (0 to ₹1.5L/mo mapped across arc)
+      const intensityPct = Math.min(100, (requiredSip / 150000) * 100);
+      const deg = -90 + (intensityPct / 100) * 180;
+      document.getElementById("needle").setAttribute("transform", `rotate(${deg})`);
+
+      document.getElementById("sipReadout").textContent = fmt(requiredSip) + " / mo";
+      document.getElementById("sipTag").textContent =
+        requiredSip === 0 ? "Corpus Covers Goal" : intensityPct < 35 ? "Manageable SIP Load" : intensityPct < 70 ? "Moderate SIP Load" : "Heavy SIP Load";
+
+      document.getElementById("tiles").innerHTML = `
+        <div class="tile"><small>Inflation-Adjusted Goal</small><strong>${fmt(futureGoal)}</strong></div>
+        <div class="tile"><small>Existing Corpus at End</small><strong>${fmt(grownCorpus)}</strong></div>
+        <div class="tile hi"><small>Required Monthly SIP</small><strong>${fmt(requiredSip)}</strong></div>
+        <div class="tile"><small>Corpus Covers</small><strong>${Math.round(corpusShare)}% of Goal</strong></div>
+      `;
+
+      document.getElementById("note").textContent = remainingGap === 0
+        ? `Your existing corpus of ${fmt(state.corpus)} is projected to reach ${fmt(grownCorpus)}, covering the ${fmt(futureGoal)} inflation-adjusted goal without extra SIPs.`
+        : `To reach ${fmt(futureGoal)} in ${state.years} years (after ${state.inflation}% inflation), your corpus covers ${fmt(grownCorpus)} and you need ~${fmt(requiredSip)}/month at ${state.expReturn}% return.`;
+    }
+
+    function selectGoal(key) {
+      const g = GOALS[key];
+      seen.add(key);
+      document.getElementById("xpChip").textContent = `Goals Explored: ${seen.size}/4`;
+      document.querySelectorAll(".goal-pill").forEach(b => b.classList.toggle("active", b.dataset.goal === key));
+
+      state = {
+        goalToday: g.goalToday,
+        years: g.years,
+        inflation: g.inflation,
+        corpus: g.corpus,
+        expReturn: g.expReturn
+      };
+      document.getElementById("noviceTakeaway").textContent = g.takeaway;
+      document.getElementById("goalBadge").textContent = g.badge;
+      renderSliders();
+      compute();
+    }
+
+    document.querySelectorAll(".goal-pill").forEach(b => b.onclick = () => selectGoal(b.dataset.goal));
+    selectGoal("education");
+  </script>
+</body>
+</html>
