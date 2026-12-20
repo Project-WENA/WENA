@@ -9,7 +9,7 @@ India has achieved something remarkable in the past decade. Most adults now have
 
 ## Where India stands
 
-Surveys by the **National Centre for Financial Education (NCFE)** have found that only about **27% of Indian adults** are financially literate, meaning they have the basic knowledge, behaviour and attitudes needed to make sound money decisions. Studies of digital financial literacy show an even wider gap.
+Surveys by the **National Centre for Financial Education (NCFE)** have found that only about **27% of Indian adults** are financially literate, meaning they have the basic knowledge, behaviour and attitudes needed to make sound financial decisions. Studies of digital financial literacy show an even wider gap.
 
 At the same time, financial products have become more complex and easier to buy from a phone: instant loans, credit cards, buy-now-pay-later, insurance, mutual funds, F&O trading, crypto offers and more. **Easy access without understanding** is a risky combination.
 
@@ -22,7 +22,7 @@ It is not about becoming an investment expert. It means being able to:
 - **understand interest**, on both savings and loans,
 - **choose insurance** that genuinely protects you,
 - **invest** for long-term goals with an understanding of risk and return,
-- **recognise fraud** and protect your money and data, and
+- **recognise fraud** and protect your savings and data, and
 - **know your rights** and where to complain when something goes wrong.
 
 ## Why the gap hurts
@@ -32,22 +32,22 @@ It is not about becoming an investment expert. It means being able to:
 - **Mis-selling.** Products sold as "investments" may be unsuitable, expensive or locked in for years.
 - **Under-insurance.** A single hospitalisation can wipe out years of savings.
 - **Inadequate retirement.** Many people reach their sixties with no plan for income. Our [inflation explainer](understand-inflation-with-your-grocery-basket.html) shows why idle savings are not enough.
-- **Forgotten money.** Lakhs of accounts end up as [unclaimed deposits](unclaimed-bank-deposits-udgam-portal-guide.html) because families do not track them.
+- **Forgotten savings.** Lakhs of accounts end up as [unclaimed deposits](unclaimed-bank-deposits-udgam-portal-guide.html) because families do not track them.
 
 ## Why women need it even more
 
-Women in India, on average, earn less, take more career breaks for caregiving, and live longer than men, which means their money must stretch further. Yet in many families, financial decisions are left entirely to husbands, fathers or sons. When a woman is widowed, divorced or separated, she may suddenly have to manage finances she was never involved in.
+Women in India, on average, earn less, take more career breaks for caregiving, and live longer than men, which means their savings must stretch further. Yet in many families, financial decisions are left entirely to husbands, fathers or sons. When a woman is widowed, divorced or separated, she may suddenly have to manage finances she was never involved in.
 
-Financial literacy gives women **confidence, choices and safety**: the ability to plan, to question advice, to spot fraud and to make decisions for themselves and their families. It also has a multiplier effect, because women often shape the money habits of the next generation.
+Financial literacy gives women **confidence, choices and safety**: the ability to plan, to question advice, to spot fraud and to make decisions for themselves and their families. It also has a multiplier effect, because women often shape the financial habits of the next generation.
 
 ## Where learning should start
 
-- **At home:** talk about money openly with children, including how much things cost and why we save.
+- **At home:** talk about finances openly with children, including how much things cost and why we save.
 - **In schools and colleges:** practical lessons on budgeting, banking, interest and fraud, before young people receive their first salary.
 - **At the workplace:** employers can host financial wellness sessions that help staff with salary planning, tax, insurance and retirement.
 - **In communities:** self-help groups, NGOs and women's groups are powerful spaces for peer learning.
 
-Regulators such as RBI, SEBI, IRDAI and PFRDA, along with NCFE, run investor education programmes across the country. WENA delivers **SEBI sponsored educational financial awareness sessions** for working women, teachers, college students, women entrepreneurs and community groups.
+Regulators such as RBI, SEBI, IRDAI and PFRDA, along with NCFE, run investor education programmes across the country. WENA delivers **sponsored educational financial awareness sessions** for working women, teachers, college students, women entrepreneurs and community groups.
 
 ## Start with one step
 

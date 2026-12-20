@@ -1,8 +1,8 @@
 ---
-title: "Real Estate Never Loses Money": Is It Really True?
+title: "Real Estate Never Makes a Loss": Is It Really True?
 date: 2026-12-13T08:50
 image: /assets/img/msme-woman-founder.jpg
-excerpt: Property is the most trusted investment in many Indian families, but "it never loses money" is a myth. Understand rental yield, hidden costs, liquidity, tax rules and the checks to do before you buy.
+excerpt: Property is the most trusted investment in many Indian families, but "it never makes a loss" is a myth. Understand rental yield, hidden costs, liquidity, tax rules and the checks to do before you buy.
 ---
 
 "Zameen kabhi dhoka nahi deti" (land never cheats you) is advice many of us grew up hearing. Property feels safe because you can see it, live in it and pass it on. But treating real estate as a guaranteed, loss-proof investment can lead to expensive mistakes. Let us separate the home you live in from property as an investment, and look at the real numbers.

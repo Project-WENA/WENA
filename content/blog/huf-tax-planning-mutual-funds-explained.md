@@ -36,8 +36,8 @@ An HUF can invest in mutual funds, shares, fixed deposits, bonds and property in
 
 ## The fine print most people miss
 
-**1. Where the money comes from matters.**
-The HUF needs its **own corpus**, such as ancestral property, gifts from relatives who are not members, gifts received at the time of marriage, or income from HUF assets. If a member transfers their own money to the HUF without adequate consideration, the income from it is generally **clubbed back** into that member's income. Many families lose the benefit here.
+**1. Where the funds come from matters.**
+The HUF needs its **own corpus**, such as ancestral property, gifts from relatives who are not members, gifts received at the time of marriage, or income from HUF assets. If a member transfers their own funds to the HUF without adequate consideration, the income from it is generally **clubbed back** into that member's income. Many families lose the benefit here.
 
 **2. It is hard to undo.**
 Dissolving an HUF requires a **total partition**, with all members agreeing. Assets put into an HUF become family property. Think carefully before transferring significant assets.

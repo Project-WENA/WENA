@@ -43,7 +43,7 @@ You still upgrade your life, just not at the cost of your future.
 
 ## Other practical fixes
 
-- **Automate savings on salary day.** Money that leaves first is not spent.
+- **Automate savings on salary day.** Savings that leave first are not spent.
 - **Audit subscriptions** every three months and cancel what you have not used.
 - **Use a 48-hour rule** for any non-essential purchase above a fixed amount.
 - **Avoid EMIs for things that lose value**, like phones and gadgets. Save first, then buy. Our guide on [whether expensive gadgets are worth it](are-expensive-gadgets-worth-it-before-you-buy.html) has a simple test.

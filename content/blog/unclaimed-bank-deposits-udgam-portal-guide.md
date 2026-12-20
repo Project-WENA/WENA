@@ -1,17 +1,17 @@
 ---
-title: Unclaimed Bank Deposits: How to Find and Claim Forgotten Money with RBI's UDGAM Portal
+title: Unclaimed Bank Deposits: How to Find and Claim Forgotten Savings with RBI's UDGAM Portal
 date: 2026-12-13T08:00
 image: /assets/img/woman-professional-office.jpg
-excerpt: Old savings accounts, matured FDs and uncashed drafts can end up as unclaimed deposits. Here is how to search for them on RBI's UDGAM portal and get the money back, for yourself or as a legal heir.
+excerpt: Old savings accounts, matured FDs and uncashed drafts can end up as unclaimed deposits. Here is how to search for them on RBI's UDGAM portal and get your funds back, for yourself or as a legal heir.
 ---
 
-Almost every family has one: a savings account opened for a scholarship, a fixed deposit a parent made years ago, a salary account from a first job that nobody remembers closing. When such money is forgotten long enough, it becomes an **unclaimed deposit**. The good news is that it is never lost. The account holder, or their legal heirs, can claim it back at any time.
+Almost every family has one: a savings account opened for a scholarship, a fixed deposit a parent made years ago, a salary account from a first job that nobody remembers closing. When such savings are forgotten long enough, it becomes an **unclaimed deposit**. The good news is that it is never lost. The account holder, or their legal heirs, can claim it back at any time.
 
-## When does money become "unclaimed"?
+## When does a deposit become "unclaimed"?
 
 The process happens in two stages:
 
-1. **Inoperative account.** A savings or current account usually becomes inoperative when there has been no customer-initiated transaction for more than two years. The money is still in the bank; you only need to update KYC to reactivate it.
+1. **Inoperative account.** A savings or current account usually becomes inoperative when there has been no customer-initiated transaction for more than two years. The balance is still in the bank; you only need to update KYC to reactivate it.
 2. **Unclaimed deposit.** If the balance stays untouched for **10 years or more**, or a fixed or recurring deposit is not claimed within 10 years of maturity, the bank transfers the amount to the Reserve Bank of India's **Depositor Education and Awareness (DEA) Fund**.
 
 The same 10-year rule applies to things like uncashed demand drafts and pay orders and some unclaimed credits.
@@ -25,9 +25,9 @@ The total has grown quickly. Government data shows the DEA Fund held about **₹
 Two things are important to understand:
 
 - UDGAM **only helps you search**. It shows whether an unclaimed deposit exists and tells you the bank's claim process.
-- The **claim is settled by the bank**, not by RBI. You cannot withdraw money through the portal.
+- The **claim is settled by the bank**, not by RBI. You cannot withdraw funds through the portal.
 
-Not every bank is on the portal, but the participating banks hold the large majority of the money in the DEA Fund. If you know an account was with a bank that does not appear, ask that bank directly.
+Not every bank is on the portal, but the participating banks hold the large majority of the funds in the DEA Fund. If you know an account was with a bank that does not appear, ask that bank directly.
 
 ## How to search on UDGAM, step by step
 
@@ -39,7 +39,7 @@ Not every bank is on the portal, but the participating banks hold the large majo
 
 Try spelling variations. A name may have been recorded as "Sunita Devi", "Sunita D." or with a husband's or father's name.
 
-## How to claim the money
+## How to claim your deposit
 
 Once you find a match, visit any branch of that bank (usually the home branch is fastest) with:
 
@@ -51,7 +51,7 @@ Once you find a match, visit any branch of that bank (usually the home branch is
 
 The bank pays you the amount along with interest where applicable for interest-bearing deposits, and then claims a refund from the DEA Fund. There is no deadline: you can claim even decades later.
 
-## Prevent your own money from becoming unclaimed
+## Prevent your own savings from becoming unclaimed
 
 - **Close accounts you no longer use** instead of leaving them dormant.
 - **Make one small transaction a year** in any account you want to keep.

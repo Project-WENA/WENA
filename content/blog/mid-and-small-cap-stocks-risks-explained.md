@@ -35,11 +35,11 @@ SEBI itself flagged this concern. Since 2024, mutual funds with mid-cap and smal
 
 ## Direct stocks or mutual funds?
 
-Picking individual small companies needs time, accounting knowledge and the ability to sit through large swings. For most investors, a **diversified, regulated mutual fund** is a more practical way to get exposure, because it spreads money across many companies and is run by a professional team. Even then, the risk of the category remains: a small-cap fund can fall 30% or more in a bad year.
+Picking individual small companies needs time, accounting knowledge and the ability to sit through large swings. For most investors, a **diversified, regulated mutual fund** is a more practical way to get exposure, because it spreads investments across many companies and is run by a professional team. Even then, the risk of the category remains: a small-cap fund can fall 30% or more in a bad year.
 
 ## Simple rules before you invest
 
-- **Time horizon of at least 7 years.** Money needed for a goal within the next few years should not be in small caps.
+- **Time horizon of at least 7 years.** Funds needed for a goal within the next few years should not be in small caps.
 - **Limit the share.** Keep mid and small caps to a **modest portion** of your equity investments, decided by your age, goals and comfort with losses, not by last year's returns.
 - **Never borrow** or use your emergency fund to invest here.
 - **Invest gradually**, for example through a SIP, instead of putting in a lump sum at a market peak.

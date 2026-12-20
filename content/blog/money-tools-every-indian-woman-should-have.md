@@ -1,11 +1,11 @@
 ---
-title: 5 Money Tools Every Indian Woman Should Have in Her Own Name
+title: 5 Financial Tools Every Indian Woman Should Have in Her Own Name
 date: 2026-12-13T09:30
 image: /assets/img/sessions/gitm-audience-women.jpg
-excerpt: A bank account, an emergency fund, health and life cover, a long-term investment and a family money file. These five tools, held in your own name, are the foundation of a woman's financial independence.
+excerpt: A bank account, an emergency fund, health and life cover, a long-term investment and a family financial file. These five tools, held in your own name, are the foundation of a woman's financial independence.
 ---
 
-In WENA sessions, we often ask women a simple question: *"If you had to manage on your own for six months starting tomorrow, could you?"* Many hesitate, not because the family has no money, but because the money, documents and decisions sit with someone else. Financial independence starts with a few basic tools held **in your own name**, under your own control.
+In WENA sessions, we often ask women a simple question: *"If you had to manage on your own for six months starting tomorrow, could you?"* Many hesitate, not because the family has no savings, but because the accounts, documents and decisions sit with someone else. Financial independence starts with a few basic tools held **in your own name**, under your own control.
 
 ## 1. A bank account you actually operate
 
@@ -30,7 +30,7 @@ If that feels big, start with one month, and build from there. Our guide to an [
 
 ## 4. A long-term investment in your name
 
-Money that grows for goals 10 or more years away: your retirement, a child's education, or simply financial freedom. Common options include:
+Savings that grow for goals 10 or more years away: your retirement, a child's education, or simply financial freedom. Common options include:
 
 - **PPF**, a government-backed, long-term savings scheme with a 15-year tenure;
 - **NPS**, a retirement-focused pension scheme regulated by PFRDA;
@@ -39,7 +39,7 @@ Money that grows for goals 10 or more years away: your retirement, a child's edu
 
 The right mix depends on your age, goals and comfort with risk. What matters most is starting, and investing regularly. Read [NPS basics for women](nps-basics-for-women.html) and [what a SIP is](what-is-a-sip-beginners-guide.html) to begin.
 
-## 5. A family money file, with you as a key holder
+## 5. A family financial file, with you as a key holder
 
 A simple document, physical or digital, listing:
 

@@ -24,7 +24,7 @@ You will see your family's own inflation rate, and it is usually an eye-opener.
 
 ## Why inflation matters for your savings
 
-Suppose your monthly household basket costs **₹10,000** today. If prices rise by an average of **6% a year**, the same basket would cost about **₹17,900** in ten years. Your money has to grow at least that fast just to buy the same things.
+Suppose your monthly household basket costs **₹10,000** today. If prices rise by an average of **6% a year**, the same basket would cost about **₹17,900** in ten years. Your savings have to grow at least that fast just to buy the same things.
 
 This is why keeping all savings in cash or a low-interest savings account is risky over the long term. The number in the passbook may grow, but what it can buy shrinks.
 
@@ -32,15 +32,15 @@ This is why keeping all savings in cash or a low-interest savings account is ris
 
 The **real return** is what your investment earns **after inflation** (and ideally after tax).
 
-Example: a fixed deposit pays 6.5% a year. If you are in the 30% tax slab, about 4.55% is left after tax. If inflation is 6%, your **real return is negative**: your money is losing buying power, even though the FD looks "safe".
+Example: a fixed deposit pays 6.5% a year. If you are in the 30% tax slab, about 4.55% is left after tax. If inflation is 6%, your **real return is negative**: your savings are losing buying power, even though the FD looks "safe".
 
 This does not mean FDs are bad. They are excellent for safety and short-term needs. It means **long-term goals need some investments that can beat inflation over time**.
 
-## Matching money to time
+## Matching savings to time
 
-- **Money needed within 1 to 3 years** (emergency fund, a planned purchase): prioritise safety and access, such as savings accounts, FDs and liquid funds.
-- **Money for 3 to 7 years**: a balance of safety and growth.
-- **Money for 7+ years** (retirement, a child's higher education): needs assets with growth potential to beat inflation, chosen according to your risk comfort.
+- **Funds needed within 1 to 3 years** (emergency fund, a planned purchase): prioritise safety and access, such as savings accounts, FDs and liquid funds.
+- **Funds for 3 to 7 years**: a balance of safety and growth.
+- **Funds for 7+ years** (retirement, a child's higher education): needs assets with growth potential to beat inflation, chosen according to your risk comfort.
 
 Education and healthcare costs often rise faster than general inflation, so plan for them with a higher inflation assumption.
 
@@ -49,7 +49,7 @@ Education and healthcare costs often rise faster than general inflation, so plan
 - **Track your basket** once a year to know your real cost of living.
 - **Review your budget** when prices rise, not just when income does. Our [household budget guide](household-budget-for-indian-families.html) can help.
 - **Raise your SIP or savings** each year, at least in line with inflation.
-- **Do not keep long-term money idle** in a savings account.
+- **Do not keep long-term savings idle** in a savings account.
 - **Plan goals in future rupees**, not today's prices.
 
 ## The bottom line
