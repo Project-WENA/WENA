@@ -35,13 +35,25 @@ The plan lives in `.github/content-calendar.csv` (one row per day, Asia/Kolkata 
 - WENA = Wellness Education Network & Alliance. Contact: reachout@wena.co.in, +91-9599299830.
 - Do not make the brand feel like an NGO; tone is professional, warm and confident.
 
-## Social posts to draft with every article (do not post them; the founder shares them)
+## Marketing after the founder says "ok" (WENA accounts only, never personal handles)
 
-Use the article URL with tracking: `https://wena.co.in/blog/<slug>.html?utm_source=<channel>&utm_medium=social&utm_campaign=daily-article`
+Make 4 carousel slides (1080x1080) for the article using `.github/social/slide-template.py` as the design template: cover, key dates or numbers, checklist or steps, call to action. WENA logo on every slide.
 
-- **WhatsApp community (WENA):** 3–5 short lines: a hook question, one useful takeaway, the link, and an invitation to reply with questions. Light emoji use (max 2).
-- **LinkedIn:** 120–200 words, a professional hook, 3 takeaways as short lines, the link, 3–5 hashtags (#FinancialWellness #WomenAtWork #WENA plus topic tags).
-- **Instagram:** caption under 120 words, a "save this" call to action, "link in bio" (no clickable link), 5–8 hashtags, and a 4-slide carousel outline (slide text only).
-- **Facebook:** 60–100 words, friendly, with the link.
+Article URL with tracking: `https://wena.co.in/blog/<slug>.html?utm_source=<source>&utm_medium=<medium>&utm_campaign=daily-article&utm_content=<group>`
 
-All social posts follow the brand rules above.
+Post through the founder's Chrome (Claude in Chrome), in this order:
+1. **LinkedIn, WENA company page** (admin URL `https://www.linkedin.com/company/104739622/admin/page-posts/published/`): photo post with the 4 slides; 120–200 words, 3 takeaways, 3–5 hashtags; no link in the post. Then immediately add the **first comment as WENA** with the link (utm_source=linkedin&utm_medium=social).
+2. **Facebook, WENA page** via Meta Business Suite (`https://business.facebook.com/latest/home`, asset WENA): 60–100 words, the link, the 4 slides (utm_source=facebook&utm_medium=social).
+3. **Instagram, wena_india**: carousel with the 4 slides, caption under 120 words, "link in bio", 5–8 hashtags. Instagram may also cross-post to the "Wena Wena" Facebook profile; that is acceptable.
+4. **WhatsApp** (utm_source=whatsapp&utm_medium=group): short message (hook, one takeaway, link, a question). Use Shift+Enter for line breaks; Enter sends.
+   - **Every day:** "Welcome to WENA" in the community "WENA | www.wena.co.in" and "Welcome to WENA" in the community "WENA" (utm_content=wena-community).
+   - **Once a week only (Mondays), with the strongest article of the week:** BNI MASCOTS SOCIAL & TRAINING GROUP (utm_content=bni); IL Delhi Chapter and IL 100BM Community Group (utm_content=il). Daily promotional posts in BNI and IL groups would read as spam.
+   - Never post in: BNI MASCOTS PRIORITY VISITORS GRP; IL Sales & Marketing (admins only); Mascots Women's Connect unless the founder asks for that day. Before posting in any group, read its latest messages; if the group is discussing something serious or sensitive, skip it and tell the founder.
+
+## Engagement (commenting strategy)
+
+- LinkedIn: link always goes in the first comment, posted as WENA.
+- Each morning, check the previous day's WENA posts on LinkedIn, Facebook and Instagram for comments and questions. Draft short, helpful replies in WENA's voice and include them in the approval message; post them as WENA only after the founder's ok.
+- Suggest (do not post) 3 relevant posts from the WENA LinkedIn feed (HR leaders, women's networks, BNI members) where a thoughtful WENA comment would add value, with a draft comment for each.
+
+All posts and comments follow the brand rules above.
