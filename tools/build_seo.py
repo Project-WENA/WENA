@@ -123,6 +123,14 @@ PAGES = {
                 'publisher': ORG_REF, 'inLanguage': 'en-IN',
                 'description': 'A 14-question educational self-assessment of financial wellness: cash flow, debt, protection and legacy planning.'},
                crumbs(('Home', SITE + '/'), ('Resources', SITE + '/resources.html'), ('Pulse Check', SITE + '/financial-wellness-pulse-check.html'))]),
+    'goal-sip-planner.html': dict(
+        path='/goal-sip-planner.html', title='Goal-First SIP Planner: Inflation-Adjusted Goal Calculator | WENA',
+        desc='Plan a life goal the right way: adjust today\'s cost for inflation, subtract what your existing savings will grow into, and see the monthly SIP needed. An educational planner from WENA, no product pitches.',
+        graph=[{'@type': 'WebApplication', 'name': 'Goal-First SIP Planner', 'url': SITE + '/goal-sip-planner.html',
+                'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any', 'isAccessibleForFree': True,
+                'publisher': ORG_REF, 'inLanguage': 'en-IN',
+                'description': 'An educational goal-based SIP calculator that adjusts goal cost for inflation and accounts for existing savings.'},
+               crumbs(('Home', SITE + '/'), ('Resources', SITE + '/resources.html'), ('SIP Planner', SITE + '/goal-sip-planner.html'))]),
     'partners.html': dict(
         path='/partners.html', title='Financial Implementation Partners in India | WENA',
         desc='After a WENA session, get help from vetted CAs, SEBI-registered advisers, IRDAI-licensed advisors and advocates. WENA takes no referral fees.',
@@ -430,7 +438,7 @@ def main(pages=False):
     # sitemap
     today = dt.date.today().isoformat()
     urls = [('/', today, '1.0'), ('/programs.html', today, '0.9'), ('/financial-wellness-for-employees.html', today, '0.9'),
-            ('/financial-literacy-for-schools.html', today, '0.9'), ('/financial-literacy-for-colleges.html', today, '0.9'), ('/resources.html', today, '0.8'), ('/financial-wellness-pulse-check.html', today, '0.8'), ('/store.html', today, '0.5'),
+            ('/financial-literacy-for-schools.html', today, '0.9'), ('/financial-literacy-for-colleges.html', today, '0.9'), ('/resources.html', today, '0.8'), ('/financial-wellness-pulse-check.html', today, '0.8'), ('/goal-sip-planner.html', today, '0.8'), ('/store.html', today, '0.5'),
             ('/partners.html', today, '0.7'), ('/blog.html', posts[0]['modified'].date().isoformat() if posts else today, '0.8'),
             ('/privacy.html', today, '0.2')]
     urls += [(f"/blog/{urllib.parse.quote(p['slug'])}.html", p['modified'].date().isoformat(), '0.6') for p in posts]
