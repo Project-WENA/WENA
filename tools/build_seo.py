@@ -115,6 +115,14 @@ PAGES = {
         graph=[{'@type': 'CollectionPage', 'name': 'WENA Resources', 'url': SITE + '/resources.html', 'isPartOf': {'@id': SITE + '/#website'},
                 'about': 'Financial wellness guides, tools and community for women'},
                crumbs(('Home', SITE + '/'), ('Resources', SITE + '/resources.html'))]),
+    'financial-wellness-pulse-check.html': dict(
+        path='/financial-wellness-pulse-check.html', title='Financial Wellness Pulse Check: 3-Minute Self-Check | WENA',
+        desc='A 3-minute financial wellness self-check for women in India: 14 questions on cash flow, debt, insurance and nominations, with a live wellness dial and a printable snapshot. No sign-up; answers stay in your browser.',
+        graph=[{'@type': 'WebApplication', 'name': 'Financial Wellness Pulse Check', 'url': SITE + '/financial-wellness-pulse-check.html',
+                'applicationCategory': 'EducationalApplication', 'operatingSystem': 'Any', 'isAccessibleForFree': True,
+                'publisher': ORG_REF, 'inLanguage': 'en-IN',
+                'description': 'A 14-question educational self-assessment of financial wellness: cash flow, debt, protection and legacy planning.'},
+               crumbs(('Home', SITE + '/'), ('Resources', SITE + '/resources.html'), ('Pulse Check', SITE + '/financial-wellness-pulse-check.html'))]),
     'partners.html': dict(
         path='/partners.html', title='Financial Implementation Partners in India | WENA',
         desc='After a WENA session, get help from vetted CAs, SEBI-registered advisers, IRDAI-licensed advisors and advocates. WENA takes no referral fees.',
@@ -422,7 +430,7 @@ def main(pages=False):
     # sitemap
     today = dt.date.today().isoformat()
     urls = [('/', today, '1.0'), ('/programs.html', today, '0.9'), ('/financial-wellness-for-employees.html', today, '0.9'),
-            ('/financial-literacy-for-schools.html', today, '0.9'), ('/financial-literacy-for-colleges.html', today, '0.9'), ('/resources.html', today, '0.8'), ('/store.html', today, '0.5'),
+            ('/financial-literacy-for-schools.html', today, '0.9'), ('/financial-literacy-for-colleges.html', today, '0.9'), ('/resources.html', today, '0.8'), ('/financial-wellness-pulse-check.html', today, '0.8'), ('/store.html', today, '0.5'),
             ('/partners.html', today, '0.7'), ('/blog.html', posts[0]['modified'].date().isoformat() if posts else today, '0.8'),
             ('/privacy.html', today, '0.2')]
     urls += [(f"/blog/{urllib.parse.quote(p['slug'])}.html", p['modified'].date().isoformat(), '0.6') for p in posts]
