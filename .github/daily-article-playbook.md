@@ -46,8 +46,7 @@ Post through the founder's Chrome (Claude in Chrome), in this order:
 2. **Facebook, WENA page** via Meta Business Suite (`https://business.facebook.com/latest/home`, asset WENA): 60–100 words, the link, the 4 slides (utm_source=facebook&utm_medium=social).
 3. **Instagram, wena_india**: carousel with the 4 slides, caption under 120 words, "link in bio", 5–8 hashtags. Instagram may also cross-post to the "Wena Wena" Facebook profile; that is acceptable.
 4. **WhatsApp** (utm_source=whatsapp&utm_medium=group): short message (hook, one takeaway, link, a question). Use Shift+Enter for line breaks; Enter sends.
-   - **Every day:** "Welcome to WENA" in the community "WENA | www.wena.co.in" and "Welcome to WENA" in the community "WENA" (utm_content=wena-community).
-   - **Once a week only (Mondays), with the strongest article of the week:** BNI MASCOTS SOCIAL & TRAINING GROUP (utm_content=bni); IL Delhi Chapter and IL 100BM Community Group (utm_content=il). Daily promotional posts in BNI and IL groups would read as spam.
+   - **Every day (founder's choice, Dec 2026):** "Welcome to WENA" in the community "WENA | www.wena.co.in" and "Welcome to WENA" in the community "WENA" (utm_content=wena-community); BNI MASCOTS SOCIAL & TRAINING GROUP (utm_content=bni); IL Delhi Chapter and IL 100BM Community Group (utm_content=il). One post per group per day, never more. For BNI, end with "Feel free to share it with anyone who'd find it useful."
    - Never post in: BNI MASCOTS PRIORITY VISITORS GRP; IL Sales & Marketing (admins only); Mascots Women's Connect unless the founder asks for that day. Before posting in any group, read its latest messages; if the group is discussing something serious or sensitive, skip it and tell the founder.
 
 ## Engagement (commenting strategy)
