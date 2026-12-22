@@ -1,7 +1,7 @@
 ---
 title: Women's Day Ideas for HR: Why a Financial Wellness Session Works
 date: 2026-12-12T10:00
-image: /assets/img/woman-professional-office.jpg
+image: /assets/img/sessions/gitm-audience-women.jpg
 excerpt: Planning International Women's Day at work? Here is why a financial independence workshop for women employees is remembered long after 8 March, and how HR can organise one.
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: IPL Is Not Just Cricket Anymore: Managing Your Finances in a Season of Spending
 date: 2026-12-13T09:00
-image: /assets/img/college-women-laptop.jpg
+image: https://images.unsplash.com/photo-1750716413756-b66624b64ce4?auto=format&fit=crop&w=1200&q=80
 excerpt: Match-night food orders, subscriptions, merchandise, betting apps disguised as games. Here is how to enjoy cricket season without blowing your budget, and what India's 2025 online gaming law means for you.
 ---
 

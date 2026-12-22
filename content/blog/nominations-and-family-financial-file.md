@@ -1,7 +1,7 @@
 ---
 title: Nominations and a Family Financial File: The One-Weekend Task That Protects Your Family
 date: 2026-12-10T11:40
-image: /assets/img/college-women-laptop.jpg
+image: https://images.unsplash.com/photo-1609253919256-74a3b8f1cd5e?auto=format&fit=crop&w=1200&q=80
 excerpt: Missing nominees and scattered documents can leave families struggling for months. Learn how to update nominations and build a simple family financial file.
 ---
 

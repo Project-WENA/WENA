@@ -1,7 +1,7 @@
 ---
 title: Financial Literacy Workshop for Teachers: Why Schools Should Host One
 date: 2026-12-12T10:10
-image: /assets/img/teacher-tablet.jpg
+image: /assets/img/sessions/sunrise-women-teachers.jpg
 excerpt: Teachers plan for every child but often put their own future last. Here is why principals are adding a financial literacy workshop for teachers and staff to the school calendar.
 ---
 

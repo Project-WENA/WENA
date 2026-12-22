@@ -1,7 +1,7 @@
 ---
 title: Unclaimed Bank Deposits: How to Find and Claim Forgotten Savings with RBI's UDGAM Portal
 date: 2026-12-13T08:00
-image: /assets/img/woman-professional-office.jpg
+image: https://images.unsplash.com/photo-1585143790814-b40d4b829e4a?auto=format&fit=crop&w=1200&q=80
 excerpt: Old savings accounts, matured FDs and uncashed drafts can end up as unclaimed deposits. Here is how to search for them on RBI's UDGAM portal and get your funds back, for yourself or as a legal heir.
 ---
 

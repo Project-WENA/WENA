@@ -1,7 +1,7 @@
 ---
 title: Health Insurance Moratorium Period: How the 5-Year Rule Protects Your Claim
 date: 2026-12-13T08:30
-image: /assets/img/sessions/sunrise-women-teachers.jpg
+image: https://images.unsplash.com/photo-1652787542567-f86c0b4c0269?auto=format&fit=crop&w=1200&q=80
 excerpt: After five continuous years of health cover, your insurer cannot reject a claim for non-disclosure except in cases of proven fraud. Learn how the moratorium period works and how to use it if a claim is rejected.
 ---
 

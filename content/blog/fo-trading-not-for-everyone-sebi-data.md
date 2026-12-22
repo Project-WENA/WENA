@@ -1,7 +1,7 @@
 ---
 title: F&O Trading Is Not for Everyone: What SEBI's Own Data Shows
 date: 2026-12-13T08:10
-image: /assets/img/corporate-woman-laptop.jpg
+image: /assets/img/sessions/gitm-nitu-options.jpg
 excerpt: SEBI studies show that nearly 9 in 10 individual futures and options traders make losses. Understand what F&O is, why most retail traders lose, and the questions to ask before you start.
 ---
 

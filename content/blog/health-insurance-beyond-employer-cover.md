@@ -1,7 +1,7 @@
 ---
 title: Is Your Office Health Insurance Enough? What Working Women Should Know
 date: 2026-12-10T09:20
-image: /assets/img/msme-woman-founder.jpg
+image: https://images.unsplash.com/photo-1757125736482-328a3cdd9743?auto=format&fit=crop&w=1200&q=80
 excerpt: Group health cover from your employer is valuable but limited. Understand its gaps and how to think about a personal health policy for yourself and your family.
 ---
 

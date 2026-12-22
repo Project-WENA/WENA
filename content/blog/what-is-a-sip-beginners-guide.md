@@ -1,7 +1,7 @@
 ---
 title: What Is a SIP? A Beginner's Guide to Systematic Investing
 date: 2026-12-10T12:00
-image: /assets/img/sessions/gitm-nitu-options.jpg
+image: https://images.unsplash.com/photo-1579621970588-a35d0e7ab9b6?auto=format&fit=crop&w=1200&q=80
 excerpt: A Systematic Investment Plan lets you invest a fixed amount regularly in a mutual fund. Understand how SIPs work, their benefits, risks and common misunderstandings.
 ---
 

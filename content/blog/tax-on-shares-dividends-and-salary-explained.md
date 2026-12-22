@@ -1,7 +1,7 @@
 ---
 title: Salary, Dividends and Share Profits: What Tax Do You Actually Pay?
 date: 2026-12-22T07:00
-image: /assets/img/woman-professional-office.jpg
+image: https://images.unsplash.com/photo-1633431871820-ca72e0da2e2b?auto=format&fit=crop&w=1200&q=80
 excerpt: Salary, dividends and share profits are not taxed the same way. See the rates for 2026-27, the ₹1.25 lakh long-term limit, and how a loss can lower your tax.
 ---
 

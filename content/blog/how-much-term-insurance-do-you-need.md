@@ -1,7 +1,7 @@
 ---
 title: How Much Term Life Insurance Do You Need? A Simple Guide for Women
 date: 2026-12-10T09:10
-image: /assets/img/sessions/gitm-audience-notes.jpg
+image: https://images.unsplash.com/photo-1526957805074-b9caec265656?auto=format&fit=crop&w=1200&q=80
 excerpt: Term insurance protects the people who depend on your income. Learn who needs it, how to estimate the cover amount and the mistakes to avoid.
 ---
 

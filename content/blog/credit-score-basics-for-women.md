@@ -1,7 +1,7 @@
 ---
 title: Credit Score Basics: Why Every Woman Needs a Credit History of Her Own
 date: 2026-12-10T11:00
-image: /assets/img/teacher-tablet.jpg
+image: https://images.unsplash.com/photo-1609429019995-8c40f49535a5?auto=format&fit=crop&w=1200&q=80
 excerpt: A good credit score helps you borrow at better terms when you need to. Learn how it is calculated, how to check it and how to build one in your own name.
 ---
 

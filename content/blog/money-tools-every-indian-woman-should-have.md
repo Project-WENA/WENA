@@ -1,7 +1,7 @@
 ---
 title: 5 Financial Tools Every Indian Woman Should Have in Her Own Name
 date: 2026-12-13T09:30
-image: /assets/img/sessions/gitm-audience-women.jpg
+image: /assets/img/sessions/gitm-audience-listening.jpg
 excerpt: A bank account, an emergency fund, health and life cover, a long-term investment and a family financial file. These five tools, held in your own name, are the foundation of a woman's financial independence.
 ---
 

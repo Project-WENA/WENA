@@ -1,7 +1,7 @@
 ---
 title: Emergency Fund for Working Women: How Much, Where and How to Build It
 date: 2026-12-10T09:00
-image: /assets/img/teacher-tablet.jpg
+image: https://images.unsplash.com/photo-1607863680198-23d4b2565df0?auto=format&fit=crop&w=1200&q=80
 excerpt: An emergency fund is the first layer of financial safety. Learn how much to keep, where to park it and how to build it month by month on a salary.
 ---
 

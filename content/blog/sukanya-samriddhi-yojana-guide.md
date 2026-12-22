@@ -1,7 +1,7 @@
 ---
 title: Sukanya Samriddhi Yojana: A Parent's Guide to Saving for a Daughter's Future
 date: 2026-12-10T10:20
-image: /assets/img/sessions/gitm-nitu-start.jpg
+image: https://images.unsplash.com/photo-1617009762269-c062aaf6b3a0?auto=format&fit=crop&w=1200&q=80
 excerpt: Sukanya Samriddhi Yojana is a government-backed savings scheme for girls. Learn who can open it, how deposits and withdrawals work, and how it fits into a family plan.
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Real Estate Never Makes a Loss": Is It Really True?
 date: 2026-12-13T08:50
-image: /assets/img/msme-woman-founder.jpg
+image: https://images.unsplash.com/photo-1793027516486-e2ccb87ebff5?auto=format&fit=crop&w=1200&q=80
 excerpt: Property is the most trusted investment in many Indian families, but "it never makes a loss" is a myth. Understand rental yield, hidden costs, liquidity, tax rules and the checks to do before you buy.
 ---
 

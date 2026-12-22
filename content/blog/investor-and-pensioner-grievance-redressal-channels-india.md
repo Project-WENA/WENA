@@ -1,7 +1,7 @@
 ---
 title: Where to Complain: A Directory of Investor, Bank, Insurance and Pension Grievance Channels in India
 date: 2026-12-13T08:20
-image: /assets/img/teacher-tablet.jpg
+image: https://images.unsplash.com/photo-1463335361701-e90f4c5045d0?auto=format&fit=crop&w=1200&q=80
 excerpt: A bank ignored your complaint, an insurer rejected a claim, or your pension is stuck? Here is a plain guide to the right official grievance channel for each problem, and the order in which to use them.
 ---
 

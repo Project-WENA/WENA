@@ -1,7 +1,7 @@
 ---
 title: Form 16 and AIS Explained: How to Read Your Tax Documents
 date: 2026-12-21T07:00
-image: /assets/img/corporate-woman-laptop.jpg
+image: /assets/img/woman-professional-office.jpg
 excerpt: Form 16 is now Form 130, and Form 26AS is now Form 168. What each document shows, where to download your AIS, and how to spot a mismatch before you file.
 ---
 

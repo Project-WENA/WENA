@@ -1,7 +1,7 @@
 ---
 title: Mid-Cap and Small-Cap Stocks: Hidden Gems or Risky Traps?
 date: 2026-12-13T08:40
-image: /assets/img/sessions/gitm-nitu-options.jpg
+image: /assets/img/sessions/gitm-nitu-evaluation.jpg
 excerpt: Mid and small-cap stocks can grow fast, and fall faster. Learn how SEBI defines them, why they are riskier, and simple rules for deciding how much of your portfolio, if any, belongs there.
 ---
 

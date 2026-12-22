@@ -1,7 +1,7 @@
 ---
 title: Are Expensive Gadgets Worth It? A Smarter Way to Think Before You Buy
 date: 2026-12-13T10:00
-image: /assets/img/college-women-laptop.jpg
+image: https://images.unsplash.com/photo-1515940175183-6798529cb860?auto=format&fit=crop&w=1200&q=80
 excerpt: A new phone every year on "no-cost EMI" feels affordable, until you add it up. Use cost-per-use, the 30-day rule and a simple upgrade test to decide when a premium gadget is genuinely worth it.
 ---
 

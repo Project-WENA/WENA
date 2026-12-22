@@ -1,7 +1,7 @@
 ---
 title: The Easiest Way to Understand Inflation: Your Monthly Grocery Basket
 date: 2026-12-13T09:40
-image: /assets/img/sessions/gitm-audience-notes.jpg
+image: https://images.unsplash.com/photo-1609842947419-ba4f04d5d60f?auto=format&fit=crop&w=1200&q=80
 excerpt: Inflation sounds like economics, but you already track it every month at the kirana store. Learn how rising prices shrink your savings, what "real return" means, and how to plan for it.
 ---
 

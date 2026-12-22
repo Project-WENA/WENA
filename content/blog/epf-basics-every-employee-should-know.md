@@ -1,7 +1,7 @@
 ---
 title: EPF Basics Every Working Woman Should Know: UAN, Passbook, Nominee and Withdrawals
 date: 2026-12-10T09:50
-image: /assets/img/woman-professional-office.jpg
+image: https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=1200&q=80
 excerpt: Your Employees' Provident Fund is often your largest retirement saving. Learn how it works, how to check it and the simple steps that keep it safe.
 ---
 

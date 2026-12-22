@@ -1,7 +1,7 @@
 ---
 title: The Hidden Math of Home Loans: 5 Things to Know Before You Buy
 date: 2026-12-13T09:20
-image: /assets/img/woman-leading-session.jpg
+image: https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80
 excerpt: A ₹50 lakh home loan can cost more than ₹50 lakh in interest. See how tenure, rate changes and prepayment affect the total cost, with worked examples and your rights under RBI rules.
 ---
 

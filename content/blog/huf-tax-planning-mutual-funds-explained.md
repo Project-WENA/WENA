@@ -1,7 +1,7 @@
 ---
 title: HUF and Mutual Funds: How a Hindu Undivided Family Can Save Tax, and the Fine Print
 date: 2026-12-13T10:10
-image: /assets/img/woman-professional-office.jpg
+image: https://images.unsplash.com/photo-1648201637025-1c77b9be3013?auto=format&fit=crop&w=1200&q=80
 excerpt: A Hindu Undivided Family is taxed separately from its members, with its own PAN and basic exemption. Learn how HUFs invest in mutual funds, where the tax benefit comes from, and the conditions and pitfalls to know first.
 ---
 

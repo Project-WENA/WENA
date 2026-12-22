@@ -1,7 +1,7 @@
 ---
 title: Are Young Earners Stretching Their Finances Too Thin? Understanding Lifestyle Inflation
 date: 2026-12-13T09:10
-image: /assets/img/corporate-woman-laptop.jpg
+image: https://images.unsplash.com/photo-1758274251700-3ff5df155821?auto=format&fit=crop&w=1200&q=80
 excerpt: Every raise brings a bigger phone, more dining out and another EMI, yet savings stay flat. Learn what lifestyle inflation is, the warning signs, and a simple rule to grow your savings with every salary increase.
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Old vs New Tax Regime: How Salaried Women Can Decide in 20 Minutes
 date: 2026-12-10T09:40
-image: /assets/img/college-women-laptop.jpg
+image: https://images.unsplash.com/photo-1554224154-22dec7ec8818?auto=format&fit=crop&w=1200&q=80
 excerpt: Choosing between the old and new income tax regimes is a calculation, not a guess. Here is a simple method to compare them for your own salary.
 ---
 

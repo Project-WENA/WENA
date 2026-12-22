@@ -1,7 +1,7 @@
 ---
 title: Why Women Need to Plan for Retirement Earlier, and How to Start
 date: 2026-12-10T10:10
-image: /assets/img/corporate-woman-laptop.jpg
+image: https://images.unsplash.com/photo-1533128361669-69c065857a13?auto=format&fit=crop&w=1200&q=80
 excerpt: Longer lives, career breaks and fewer pensions mean women need a stronger retirement plan. A practical, step-by-step way to begin, whatever your age.
 ---
 
