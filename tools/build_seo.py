@@ -14,6 +14,8 @@ import markdown
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://wena.co.in'
 OG_IMAGE = SITE + '/assets/og-image.jpg'
+# Slugs of articles taken off the site (their URLs redirect to blog.html)
+RETIRED = ['financial-planning-after-marriage']
 LOGO = SITE + '/assets/logo-360.png'
 ADSENSE = ('<meta name="google-adsense-account" content="ca-pub-2129249319707125">\n'
            '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2129249319707125" crossorigin="anonymous"></script>')
@@ -405,6 +407,14 @@ def main(pages=False):
     for fn in os.listdir(os.path.join(ROOT, 'blog')):
         if fn.endswith('.html') and fn not in live:
             os.remove(os.path.join(ROOT, 'blog', fn)); print('removed blog/' + fn)
+    # retired articles: keep the old URL alive as a redirect to the blog index
+    for slug in RETIRED:
+        write(f"blog/{slug}.html", '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+              '<title>Article moved | WENA</title><meta name="robots" content="noindex, follow">'
+              f'<link rel="canonical" href="{SITE}/blog.html">'
+              '<meta http-equiv="refresh" content="0; url=../blog.html">'
+              '<script>location.replace("../blog.html")</script></head>'
+              '<body><p>This article has been removed. <a href="../blog.html">See all WENA articles</a>.</p></body></html>')
 
     # blog.html: schema + pre-rendered list
     PAGES['blog.html']['graph'] = [
