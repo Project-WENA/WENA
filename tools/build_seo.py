@@ -293,7 +293,7 @@ def blog_strip_html(posts):
         ah = ' aria-hidden="true" tabindex="-1"' if hidden else ''
         alt = '' if hidden else esc(p['title'])
         return (f'<a class="blog-card-s" href="{url}"{ah}><span class="bcs-img"><img src="{esc(img)}" alt="{alt}" loading="lazy"></span>'
-                f'<span class="bcs-body"><span class="bcs-date">{p["date"].strftime("%d %b %Y")}</span>'
+                f'<span class="bcs-body"><span class="bcs-date">{p["date"].strftime("%b %Y")}</span>'
                 f'<span class="bcs-title">{esc(p["title"])}</span><span class="bcs-more">Read article →</span></span></a>')
     items = posts[:30]
     track = ''.join(card(p, False) for p in items) + ''.join(card(p, True) for p in items)
@@ -348,7 +348,7 @@ def post_page(p, posts):
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../blog.html">Blog</a> › <span>{esc(p['title'])}</span></nav>
   <article>
     <header class="art-head">
-      <time class="art-date" datetime="{p['date'].strftime('%Y-%m-%d')}">{p['date'].strftime('%-d %B %Y')}</time>
+      <time class="art-date" datetime="{p['date'].strftime('%Y-%m-%d')}">{p['date'].strftime('%B %Y')}</time>
       <h1>{esc(p['title'])}</h1>
       <p class="byline">By Nitu Sharma, Founder, WENA</p>
     </header>
@@ -378,7 +378,7 @@ def blog_list_html(posts):
         cards.append(f'''<a href="blog/{esc(urllib.parse.quote(p['slug']))}.html" class="blog-card">
         <div class="img-wrap">{img}</div>
         <div class="blog-body">
-          <div class="blog-date">{p['date'].strftime('%-d %B %Y')}</div>
+          <div class="blog-date">{p['date'].strftime('%B %Y')}</div>
           <h3>{esc(p['title'])}</h3>
           <p>{esc(p['excerpt'])}</p>
           <span class="blog-read">Read Article <i class="fa-solid fa-arrow-right"></i></span>
