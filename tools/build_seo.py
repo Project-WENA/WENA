@@ -85,6 +85,12 @@ LANDING_SEO = {
 }
 
 
+def _load_testimonials():
+    import importlib.util as u
+    sp = u.spec_from_file_location('build_testimonials', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_testimonials.py'))
+    m = u.module_from_spec(sp); sp.loader.exec_module(m); return m
+
+
 def crumbs(*items):
     return {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
@@ -165,6 +171,11 @@ for _d in LANDING:
          'areaServed': {'@type': 'Country', 'name': 'India'}, 'availableLanguage': ['English', 'Hindi']},
         {'@type': 'FAQPage', '@id': _url + '#faq', 'mainEntity': _bl.faq_graph(_d)},
         crumbs(('Home', SITE + '/'), ('Programs', SITE + '/programs.html'), (_d['crumb'], _url))])
+
+
+_bt = _load_testimonials()
+for _t in _bt.TESTIMONIALS:
+    PAGES[_t['slug'] + '.html'] = _bt.seo(_t)
 
 
 def esc(s):
@@ -426,7 +437,7 @@ def main(pages=False):
     targets = PAGES if pages else {'blog.html': PAGES['blog.html']}
     for fn, cfg in targets.items():
         src = open(os.path.join(ROOT, fn), encoding='utf-8').read()
-        block = head_block(cfg['title'], cfg['desc'], SITE + cfg['path'], graph=cfg['graph'],
+        block = head_block(cfg['title'], cfg['desc'], SITE + cfg['path'], graph=cfg['graph'], image=cfg.get('image', OG_IMAGE),
                            robots=cfg.get('robots', 'index, follow, max-image-preview:large'), canonical=cfg.get('canonical', True))
         out = set_head(src, block)
         out = re.sub(r'<html lang="en">', '<html lang="en-IN">', out, count=1)
@@ -448,7 +459,7 @@ def main(pages=False):
     # sitemap
     today = dt.date.today().isoformat()
     urls = [('/', today, '1.0'), ('/programs.html', today, '0.9'), ('/financial-wellness-for-employees.html', today, '0.9'),
-            ('/financial-literacy-for-schools.html', today, '0.9'), ('/financial-literacy-for-colleges.html', today, '0.9'), ('/resources.html', today, '0.8'), ('/financial-wellness-pulse-check.html', today, '0.8'), ('/goal-sip-planner.html', today, '0.8'), ('/store.html', today, '0.5'),
+            ('/financial-literacy-for-schools.html', today, '0.9'), ('/financial-literacy-for-colleges.html', today, '0.9'), ('/resources.html', today, '0.8'), ('/financial-wellness-pulse-check.html', today, '0.8'), ('/goal-sip-planner.html', today, '0.8'), ('/testimonial-kk-hospital.html', today, '0.5'), ('/store.html', today, '0.5'),
             ('/partners.html', today, '0.7'), ('/blog.html', posts[0]['modified'].date().isoformat() if posts else today, '0.8'),
             ('/privacy.html', today, '0.2')]
     urls += [(f"/blog/{urllib.parse.quote(p['slug'])}.html", p['modified'].date().isoformat(), '0.6') for p in posts]
