@@ -9,7 +9,7 @@ The plan lives in `.github/content-calendar.csv` (one row per day, Asia/Kolkata 
 2. Research the row's `facts_to_verify` with web search before writing. Use official sources (RBI, SEBI, IRDAI, PFRDA, Income Tax Department, PIB, NPCI, government portals) wherever possible. If a fact cannot be confirmed, leave it out rather than guess. Tax law note: the Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026; avoid old section numbers such as "80C" unless confirmed under the new Act.
 3. Write `content/blog/<slug>.md` in the visual house format (see Writing rules) (front matter: title, date `YYYY-MM-DDT07:00` = today, image, excerpt). Every post needs its OWN cover image, never one already used by another post in `content/blog/` (check with `grep -h '^image:' content/blog/*.md`). Use a free Unsplash photo (not Unsplash+ / plus.unsplash.com) hotlinked as `https://images.unsplash.com/photo-<id>?auto=format&fit=crop&w=1200&q=80`; prefer Indian people/settings or clean object shots that match the topic; no dollar bills, no AI images, no poverty/NGO personas.
 4. Commit it on a new branch `draft/<date>-<slug>` and push that branch only. Do not touch `main` yet.
-5. Send the founder the article for approval: title, excerpt and full text, plus the social posts (below). Ask: "Reply ok to publish, or tell me what to change."
+5. Send the founder the article for approval: title, excerpt and full text, plus the social posts (below), including the reel video and its YouTube title and description. Ask: "Reply ok to publish, or tell me what to change."
 6. On "ok": merge the branch into `main`, push, wait for the "Rebuild blog pages and sitemap" bot commit, then confirm the article URL returns 200 and carries the AdSense code `ca-pub-2129249319707125`. Mark the calendar row `published` in the same push.
 7. On changes: edit, show the changed parts, ask again. Nothing goes live without an explicit ok.
 8. If there is no reply, nothing is published. The next day's run proceeds independently; the unpublished draft branch stays available.
@@ -39,13 +39,20 @@ The plan lives in `.github/content-calendar.csv` (one row per day, Asia/Kolkata 
 
 Make 4 carousel slides (1080x1080) for the article using `.github/social/slide-template.py` as the design template: cover, key dates or numbers, checklist or steps, call to action. WENA logo on every slide.
 
+Also make one vertical reel (1080x1920, under 60 seconds, aim for 25–30) from the same content using `.github/social/reel-template.py`: cover, key numbers, rules or steps, call to action ending on `wena.co.in/blog`. WENA logo on the cover and the last scene. Simple, plain background music only: use the original track the template generates, never a commercial song.
+
 Article URL with tracking: `https://wena.co.in/blog/<slug>.html?utm_source=<source>&utm_medium=<medium>&utm_campaign=daily-article&utm_content=<group>`
 
 Post through the founder's Chrome (Claude in Chrome), in this order:
 1. **LinkedIn, WENA company page** (admin URL `https://www.linkedin.com/company/104739622/admin/page-posts/published/`): photo post with the 4 slides; 120–200 words, 3 takeaways, 3–5 hashtags; no link in the post. Then immediately add the **first comment as WENA** with the link (utm_source=linkedin&utm_medium=social).
 2. **Facebook, WENA page** via Meta Business Suite (`https://business.facebook.com/latest/home`, asset WENA): 60–100 words, the link, the 4 slides (utm_source=facebook&utm_medium=social).
 3. **Instagram, wena_india**: carousel with the 4 slides, caption under 120 words, "link in bio", 5–8 hashtags. Instagram may also cross-post to the "Wena Wena" Facebook profile; that is acceptable.
-4. **WhatsApp** (utm_source=whatsapp&utm_medium=group): short message (hook, one takeaway, link, a question). Use Shift+Enter for line breaks; Enter sends.
+4. **YouTube, WENA channel (@WenaFinancialConfidence)**: upload the reel as a Short through YouTube Studio (`https://studio.youtube.com/`); check the channel shown is WENA before uploading. Every day, starting from the 30 Dec 2026 article; do not go back to older articles.
+   - Title: article title + " | WENA" (under 100 characters). Replace the default "Link:" title and the default description.
+   - Description: the approved Facebook text, the article link (utm_source=youtube&utm_medium=social), the channel link, 3 hashtags. Links in Shorts descriptions are usually not clickable, so the web address must also be visible in the video.
+   - Audience: "No, it's not made for kids". Wait until YouTube's checks say "No issues found", then publish as Public. Never click Promote.
+   - Copy the Short's link for the WhatsApp message.
+5. **WhatsApp** (utm_source=whatsapp&utm_medium=group): short message (hook, one takeaway, article link, then a line "Watch the 30-second version:" with the YouTube Short link, a question). Put the article link first so its preview shows. If the Short is not live, leave that line out. Post WhatsApp after YouTube, and keep it to this one message; never send the Short separately. Use Shift+Enter for line breaks; Enter sends.
    - **Every day (founder's choice, Dec 2026):** "Welcome to WENA" in the community "WENA | www.wena.co.in" and "Welcome to WENA" in the community "WENA" (utm_content=wena-community); IL Delhi Chapter and IL 100BM Community Group (utm_content=il). One post per group per day, never more.
    - **BNI MASCOTS SOCIAL & TRAINING GROUP: ask the founder every time (founder's choice, 24 Dec 2026).** Do not include it by default. In each approval message, ask separately whether to post today's article in the BNI group, and post there only if she says yes for that day (utm_content=bni; end with "Feel free to share it with anyone who'd find it useful.").
    - Never post in: BNI MASCOTS PRIORITY VISITORS GRP; IL Sales & Marketing (admins only); Mascots Women's Connect unless the founder asks for that day. Before posting in any group, read its latest messages; if the group is discussing something serious or sensitive, skip it and tell the founder.
