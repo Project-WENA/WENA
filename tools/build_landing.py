@@ -200,7 +200,7 @@ def page(d):
       <h1 style="font-size: 44px; color: #FFFFFF; line-height: 1.12">{d['h1']}</h1>
       <p style="font-size: 18px; color: #C8D7E6">{d['lede']}</p>
       <div style="display: flex; gap: 12px; flex-wrap: wrap"><a class="lp-btn" href="#request">Request sponsorship</a><a class="lp-btn ghost" href="{d['pdf']}" download>Download program sheet (PDF)</a></div>
-      <p style="font-size: 14px; color: #9FB4C8">2000+ learners · 35+ workshops · 30+ partner organisations across India</p>
+      <p style="font-size: 14px; color: #9FB4C8">3000+ learners · 35+ workshops · 30+ partner organisations across India</p>
     </div>
     <div style="flex: 1 1 380px; min-width: 0"><img src="{d['img']}" alt="{E(d['img_alt'])}" width="760" height="560" fetchpriority="high" style="width: 100%; height: 420px; object-fit: cover; border-radius: 24px; display: block"></div>
   </div>
