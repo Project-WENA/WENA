@@ -1,5 +1,5 @@
 ---
-title: 'Digital Arrest' Scams: What They Are and How to Respond
+title: ‘Digital Arrest’ Scams: What They Are and How to Respond
 date: 2027-01-02T07:00
 image: https://images.unsplash.com/photo-1637193080311-a6e6e11f0e00?auto=format&fit=crop&w=1200&q=80
 excerpt: A video call from a "CBI officer", a parcel with drugs in your name, and orders not to tell anyone. No agency arrests anyone on a video call. How the scam works, the red flags, and what to do in the first hour.
